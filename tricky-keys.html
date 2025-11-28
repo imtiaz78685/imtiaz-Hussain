@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tricky Keys - Imtiaz Typing Master</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="sidebar">
+        <div class="logo">
+            <div class="logo-icon">I</div>
+            <span class="logo-text">Imtiaz Typing Master</span>
+        </div>
+        
+        <nav class="nav-menu">
+            <div class="nav-row">
+                <a href="index.html" class="nav-item">Typing Test</a>
+                <a href="typing-practice.html" class="nav-item">Typing Practice</a>
+                <a href="typing-lessons.html" class="nav-item">Typing Lessons</a>
+            </div>
+            <div class="nav-row">
+                <a href="#" class="nav-item active">Tricky Keys</a>
+                <a href="typing-benchmark.html" class="nav-item">Typing Benchmark</a>
+                <a href="typing-certification.html" class="nav-item">Typing Certification</a>
+            </div>
+            <div class="nav-row">
+                <a href="bigram-blitz.html" class="nav-item">Bigram Blitz</a>
+                <a href="typing-games.html" class="nav-item">Typing Games</a>
+                <a href="typing-challenge.html" class="nav-item">Typing Challenge</a>
+            </div>
+            <div class="nav-row">
+                <a href="profile.html" class="nav-item">👤 Profile</a>
+                <a href="chatbot.html" class="nav-item">🤖 AI Chat</a>
+            </div>
+        </nav>
+        
+        <div class="user-section">
+            <button class="login-btn">Login</button>
+        </div>
+        
+        <div class="creator-info">
+            <p>Created by Imtiaz Hussain</p>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="typing-test-container">
+            <div class="hero-header">
+                <div class="hero-icon">🎯</div>
+                <h1>Tricky Keys Practice</h1>
+                <p>Master the most challenging keys and combinations</p>
+            </div>
+            
+            <div class="practice-modes" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 30px 0;">
+                <div class="practice-card">
+                    <div class="feature-icon">🔢</div>
+                    <h3>Numbers Row</h3>
+                    <p>Practice 1234567890 keys with proper finger placement</p>
+                    <div class="difficulty">Difficulty: ⭐⭐⭐</div>
+                    <button class="practice-btn" onclick="startTrickyPractice('numbers')">Start Practice</button>
+                </div>
+                
+                <div class="practice-card">
+                    <div class="feature-icon">💫</div>
+                    <h3>Special Symbols</h3>
+                    <p>Master !@#$%^&*() and other special characters</p>
+                    <div class="difficulty">Difficulty: ⭐⭐⭐⭐</div>
+                    <button class="practice-btn" onclick="startTrickyPractice('symbols')">Start Practice</button>
+                </div>
+                
+                <div class="practice-card">
+                    <div class="feature-icon">📝</div>
+                    <h3>Punctuation Marks</h3>
+                    <p>Learn .,;:'"?! and other punctuation keys</p>
+                    <div class="difficulty">Difficulty: ⭐⭐⭐</div>
+                    <button class="practice-btn" onclick="startTrickyPractice('punctuation')">Start Practice</button>
+                </div>
+                
+                <div class="practice-card">
+                    <div class="feature-icon">🔤</div>
+                    <h3>Brackets & Braces</h3>
+                    <p>Practice []{}()<> for programming and writing</p>
+                    <div class="difficulty">Difficulty: ⭐⭐⭐⭐⭐</div>
+                    <button class="practice-btn" onclick="startTrickyPractice('brackets')">Start Practice</button>
+                </div>
+                
+                <div class="practice-card">
+                    <div class="feature-icon">➕</div>
+                    <h3>Math Symbols</h3>
+                    <p>Master +-*/=% for mathematical expressions</p>
+                    <div class="difficulty">Difficulty: ⭐⭐⭐</div>
+                    <button class="practice-btn" onclick="startTrickyPractice('math')">Start Practice</button>
+                </div>
+                
+                <div class="practice-card">
+                    <div class="feature-icon">🎪</div>
+                    <h3>Mixed Challenge</h3>
+                    <p>Random combination of all tricky keys</p>
+                    <div class="difficulty">Difficulty: ⭐⭐⭐⭐⭐</div>
+                    <button class="practice-btn" onclick="startTrickyPractice('mixed')">Start Practice</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function startTrickyPractice(type) {
+            // Allow practice without login
+            if (!currentUser) {
+                currentUser = { username: 'Guest User' };
+            }
+            
+            const practiceTexts = {
+                numbers: '1234567890 1029384756 5647382910 9876543210 1357924680 2468013579 7890123456 3456789012 6789012345 0123456789',
+                symbols: '!@#$%^&*() !#%*&@$^() @#$%^&*!() $%^&*()!@# ^&*()!@#$ &*()!@#$% *()!@#$%^ ()!@#$%^& )!@#$%^&* !@#$%^&*()',
+                punctuation: '.,;:\'"?! .,;?! :\'"., ;?!:\'" .,:;?! \'".,;: ?!.,;: \'"?!., ;:\'"?! .,;:\'"? !.,;:\'"',
+                brackets: '[]{}()<> []()<> {}[]<> ()<>[] <>{}() []{}() <>[]{} ()[]<> {}()<> []<>{} ()<>[]{}',
+                math: '+-*/=% +*=% -/+* */=+ =%+- +*/= -%+* =+*/% -+*/ %=+* */%-+ +=*/ -%=+ */+% =%-*',
+                mixed: '1!2@3# 4$5%6^ 7&8*9( 0)[]{}; +=_-?/ .,<>:" |\\`~ 1@3$ 5^7& 9(0) []{}+= ?/.,<>'
+            };
+            
+            const text = practiceTexts[type] || practiceTexts.mixed;
+            
+            // Create practice interface
+            document.body.innerHTML += `
+                <div id="trickyPracticeModal" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 10000; display: flex; align-items: center; justify-content: center;">
+                    <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 30px; border-radius: 20px; width: 90%; max-width: 800px; color: white;">
+                        <button onclick="closeTrickyPractice()" style="float: right; background: #ff6b6b; color: white; border: none; padding: 10px 15px; border-radius: 50%; cursor: pointer;">✕</button>
+                        <h2>${type.charAt(0).toUpperCase() + type.slice(1)} Practice</h2>
+                        <div style="background: rgba(0,0,0,0.3); padding: 20px; border-radius: 10px; margin: 20px 0; font-family: monospace; font-size: 18px; line-height: 1.6;">
+                            ${text}
+                        </div>
+                        <textarea id="trickyInput" placeholder="Type the text above..." style="width: 100%; height: 100px; padding: 15px; border: none; border-radius: 10px; font-family: monospace; font-size: 16px; resize: vertical;"></textarea>
+                        <div style="margin-top: 20px; display: flex; gap: 20px; justify-content: center;">
+                            <div style="text-align: center;">
+                                <div style="font-size: 24px; font-weight: bold;" id="trickyWPM">0</div>
+                                <div>WPM</div>
+                            </div>
+                            <div style="text-align: center;">
+                                <div style="font-size: 24px; font-weight: bold;" id="trickyAccuracy">100%</div>
+                                <div>Accuracy</div>
+                            </div>
+                            <div style="text-align: center;">
+                                <div style="font-size: 24px; font-weight: bold;" id="trickyProgress">0%</div>
+                                <div>Progress</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            // Add input monitoring
+            const input = document.getElementById('trickyInput');
+            const startTime = Date.now();
+            
+            input.addEventListener('input', function() {
+                const typed = this.value;
+                const target = text;
+                
+                // Calculate progress
+                const progress = Math.round((typed.length / target.length) * 100);
+                document.getElementById('trickyProgress').textContent = Math.min(progress, 100) + '%';
+                
+                // Calculate accuracy
+                let correct = 0;
+                for (let i = 0; i < Math.min(typed.length, target.length); i++) {
+                    if (typed[i] === target[i]) correct++;
+                }
+                const accuracy = typed.length > 0 ? Math.round((correct / typed.length) * 100) : 100;
+                document.getElementById('trickyAccuracy').textContent = accuracy + '%';
+                
+                // Calculate WPM
+                const elapsed = (Date.now() - startTime) / 1000 / 60;
+                const words = typed.trim().split(/\s+/).length;
+                const wpm = elapsed > 0 ? Math.round(words / elapsed) : 0;
+                document.getElementById('trickyWPM').textContent = wpm;
+                
+                // Check completion
+                if (typed === target) {
+                    alert(`Practice completed! WPM: ${wpm}, Accuracy: ${accuracy}%`);
+                    closeTrickyPractice();
+                }
+            });
+            
+            input.focus();
+        }
+        
+        function closeTrickyPractice() {
+            const modal = document.getElementById('trickyPracticeModal');
+            if (modal) modal.remove();
+        }
+        
+        // Check if user is logged in
+        let currentUser = JSON.parse(localStorage.getItem('typingTestUser')) || { username: 'Guest User' };
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>

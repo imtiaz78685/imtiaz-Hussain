@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Typing Practice - Imtiaz Typing Master</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .practice-section {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 20px 0;
+            backdrop-filter: blur(10px);
+        }
+        .practice-text-area {
+            background: rgba(0, 0, 0, 0.3);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            padding: 20px;
+            font-family: 'Courier New', monospace;
+            font-size: 16px;
+            line-height: 1.8;
+            color: #fff;
+            width: 100%;
+            min-height: 150px;
+            resize: vertical;
+        }
+        .practice-controls {
+            display: flex;
+            gap: 15px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        .control-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .stats-display {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .stat-card {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            color: #1a1a2e;
+        }
+        .practice-mode-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .tab-btn {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+        }
+        .tab-btn.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-color: #667eea;
+        }
+        .practice-content-area {
+            display: none;
+        }
+        .practice-content-area.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <div class="logo">
+            <div class="logo-icon">I</div>
+            <span class="logo-text">Imtiaz Typing Master</span>
+        </div>
+        
+        <nav class="nav-menu">
+            <div class="nav-row">
+                <a href="index.html" class="nav-item">Typing Test</a>
+                <a href="#" class="nav-item active">Typing Practice</a>
+                <a href="typing-lessons.html" class="nav-item">Typing Lessons</a>
+            </div>
+            <div class="nav-row">
+                <a href="tricky-keys.html" class="nav-item">Tricky Keys</a>
+                <a href="typing-benchmark.html" class="nav-item">Typing Benchmark</a>
+                <a href="typing-certification.html" class="nav-item">Typing Certification</a>
+            </div>
+            <div class="nav-row">
+                <a href="bigram-blitz.html" class="nav-item">Bigram Blitz</a>
+                <a href="typing-games.html" class="nav-item">Typing Games</a>
+                <a href="typing-challenge.html" class="nav-item">Typing Challenge</a>
+            </div>
+            <div class="nav-row">
+                <a href="profile.html" class="nav-item">👤 Profile</a>
+                <a href="chatbot.html" class="nav-item">🤖 AI Chat</a>
+            </div>
+        </nav>
+        
+        <div class="user-section">
+            <button class="login-btn">Login</button>
+        </div>
+        
+        <div class="creator-info">
+            <p>Created by Imtiaz Hussain</p>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="typing-test-container">
+            <div class="hero-header">
+                <div class="hero-icon">⌨️</div>
+                <h1>Typing Practice</h1>
+                <p>Choose your practice mode to improve your typing skills</p>
+            </div>
+
+            <div class="practice-mode-tabs">
+                <button class="tab-btn active" onclick="showPracticeMode('words')">Word Practice</button>
+                <button class="tab-btn" onclick="showPracticeMode('sentences')">Sentence Practice</button>
+                <button class="tab-btn" onclick="showPracticeMode('paragraphs')">Paragraph Practice</button>
+            </div>
+
+            <!-- Word Practice -->
+            <div id="words" class="practice-content-area active">
+                <div class="practice-section">
+                    <h2>🔤 Word Practice</h2>
+                    <p>Practice typing common words to build muscle memory and improve accuracy</p>
+                    
+                    <div class="practice-controls">
+                        <button class="control-btn" onclick="generateWords('common')">Common Words</button>
+                        <button class="control-btn" onclick="generateWords('difficult')">Difficult Words</button>
+                        <button class="control-btn" onclick="generateWords('technical')">Technical Words</button>
+                        <button class="control-btn" onclick="startPractice()">Start Practice</button>
+                        <button class="control-btn" onclick="resetPractice()">Reset</button>
+                    </div>
+
+                    <div id="word-display" class="practice-text-area" style="min-height: 100px; font-size: 18px; text-align: center; display: flex; align-items: center; justify-content: center;">
+                        Click a category above to generate words for practice
+                    </div>
+
+                    <textarea id="word-input" class="practice-text-area" placeholder="Type the words shown above..." style="margin-top: 15px;"></textarea>
+
+                    <div class="stats-display">
+                        <div class="stat-card">
+                            <h4>Words Typed</h4>
+                            <div id="words-typed">0</div>
+                        </div>
+                        <div class="stat-card">
+                            <h4>Accuracy</h4>
+                            <div id="word-accuracy">100%</div>
+                        </div>
+                        <div class="stat-card">
+                            <h4>Speed (WPM)</h4>
+                            <div id="word-speed">0</div>
+                        </div>
+                        <div class="stat-card">
+                            <h4>Time</h4>
+                            <div id="word-time">0:00</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sentence Practice -->
+            <div id="sentences" class="practice-content-area">
+                <div class="practice-section">
+                    <h2>📝 Sentence Practice</h2>
+                    <p>Type complete sentences with proper punctuation and capitalization</p>
+                    
+                    <div class="practice-controls">
+                        <button class="control-btn" onclick="generateSentences('simple')">Simple Sentences</button>
+                        <button class="control-btn" onclick="generateSentences('complex')">Complex Sentences</button>
+                        <button class="control-btn" onclick="generateSentences('quotes')">Famous Quotes</button>
+                        <button class="control-btn" onclick="startSentencePractice()">Start Practice</button>
+                        <button class="control-btn" onclick="resetSentencePractice()">Reset</button>
+                    </div>
+
+                    <div id="sentence-display" class="practice-text-area" style="min-height: 120px;">
+                        Click a category above to generate sentences for practice
+                    </div>
+
+                    <textarea id="sentence-input" class="practice-text-area" placeholder="Type the sentences shown above..." style="margin-top: 15px;"></textarea>
+
+                    <div class="stats-display">
+                        <div class="stat-card">
+                            <h4>Sentences Typed</h4>
+                            <div id="sentences-typed">0</div>
+                        </div>
+                        <div class="stat-card">
+                            <h4>Accuracy</h4>
+                            <div id="sentence-accuracy">100%</div>
+                        </div>
+                        <div class="stat-card">
+                            <h4>Speed (WPM)</h4>
+                            <div id="sentence-speed">0</div>
+                        </div>
+                        <div class="stat-card">
+                            <h4>Time</h4>
+                            <div id="sentence-time">0:00</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Paragraph Practice -->
+            <div id="paragraphs" class="practice-content-area">
+                <div class="practice-section">
+                    <h2>📄 Paragraph Practice</h2>
+                    <p>Practice with longer texts and full paragraphs to build endurance</p>
+                    
+                    <div class="practice-controls">
+                        <button class="control-btn" onclick="generateParagraphs('stories')">Short Stories</button>
+                        <button class="control-btn" onclick="generateParagraphs('articles')">News Articles</button>
+                        <button class="control-btn" onclick="generateParagraphs('technical')">Technical Text</button>
+                        <button class="control-btn" onclick="startParagraphPractice()">Start Practice</button>
+                        <button class="control-btn" onclick="resetParagraphPractice()">Reset</button>
+                    </div>
+
+                    <div id="paragraph-display" class="practice-text-area" style="min-height: 200px;">
+                        Click a category above to generate paragraphs for practice
+                    </div>
+
+                    <textarea id="paragraph-input" class="practice-text-area" placeholder="Type the paragraph shown above..." style="margin-top: 15px; min-height: 200px;"></textarea>
+
+                    <div class="stats-display">
+                        <div class="stat-card">
+                            <h4>Characters Typed</h4>
+                            <div id="chars-typed">0</div>
+                        </div>
+                        <div class="stat-card">
+                            <h4>Accuracy</h4>
+                            <div id="paragraph-accuracy">100%</div>
+                        </div>
+                        <div class="stat-card">
+                            <h4>Speed (WPM)</h4>
+                            <div id="paragraph-speed">0</div>
+                        </div>
+                        <div class="stat-card">
+                            <h4>Time</h4>
+                            <div id="paragraph-time">0:00</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Practice mode switching
+        function showPracticeMode(mode) {
+            // Hide all content areas
+            document.querySelectorAll('.practice-content-area').forEach(area => {
+                area.classList.remove('active');
+            });
+            
+            // Remove active class from all tabs
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Show selected content area
+            document.getElementById(mode).classList.add('active');
+            
+            // Add active class to clicked tab
+            event.target.classList.add('active');
+        }
+
+        // Word Practice Functions
+        const wordSets = {
+            common: ['the', 'and', 'for', 'are', 'but', 'not', 'you', 'all', 'can', 'had', 'her', 'was', 'one', 'our', 'out', 'day', 'get', 'use', 'man', 'new', 'now', 'way', 'may', 'say', 'each', 'which', 'their', 'time', 'will', 'about'],
+            difficult: ['rhythm', 'psychology', 'pneumonia', 'bureaucracy', 'entrepreneur', 'pharmaceutical', 'conscientious', 'maintenance', 'necessary', 'occurrence', 'privilege', 'restaurant', 'separate', 'tomorrow', 'vacuum', 'weird', 'yacht', 'zealous', 'xylophone', 'queue'],
+            technical: ['algorithm', 'database', 'function', 'variable', 'parameter', 'interface', 'framework', 'repository', 'deployment', 'authentication', 'encryption', 'optimization', 'debugging', 'architecture', 'methodology', 'implementation', 'configuration', 'documentation', 'integration', 'validation']
+        };
+
+        function generateWords(category) {
+            const words = wordSets[category];
+            const selectedWords = [];
+            for (let i = 0; i < 20; i++) {
+                selectedWords.push(words[Math.floor(Math.random() * words.length)]);
+            }
+            document.getElementById('word-display').textContent = selectedWords.join(' ');
+        }
+
+        // Sentence Practice Functions
+        const sentenceSets = {
+            simple: [
+                'The quick brown fox jumps over the lazy dog.',
+                'She sells seashells by the seashore.',
+                'A journey of a thousand miles begins with a single step.',
+                'Practice makes perfect in everything we do.',
+                'The early bird catches the worm every morning.',
+                'All good things come to those who wait patiently.',
+                'Time flies when you are having fun with friends.',
+                'Knowledge is power and education is the key to success.'
+            ],
+            complex: [
+                'Despite the challenging circumstances, the team managed to complete the project successfully within the given timeframe.',
+                'The sophisticated algorithm processes thousands of data points simultaneously to provide accurate predictions.',
+                'Environmental conservation requires collective effort from individuals, organizations, and governments worldwide.',
+                'Technological advancement has revolutionized the way we communicate, work, and interact with each other.',
+                'The comprehensive research study revealed significant correlations between various socioeconomic factors.',
+                'International collaboration is essential for addressing global challenges such as climate change and poverty.'
+            ],
+            quotes: [
+                '"The only way to do great work is to love what you do." - Steve Jobs',
+                '"Innovation distinguishes between a leader and a follower." - Steve Jobs',
+                '"Life is what happens to you while you are busy making other plans." - John Lennon',
+                '"The future belongs to those who believe in the beauty of their dreams." - Eleanor Roosevelt',
+                '"It is during our darkest moments that we must focus to see the light." - Aristotle',
+                '"Success is not final, failure is not fatal: it is the courage to continue that counts." - Winston Churchill'
+            ]
+        };
+
+        function generateSentences(category) {
+            const sentences = sentenceSets[category];
+            const selectedSentences = [];
+            for (let i = 0; i < 3; i++) {
+                selectedSentences.push(sentences[Math.floor(Math.random() * sentences.length)]);
+            }
+            document.getElementById('sentence-display').innerHTML = selectedSentences.join('<br><br>');
+        }
+
+        // Paragraph Practice Functions
+        const paragraphSets = {
+            stories: [
+                'Once upon a time, in a small village nestled between rolling hills and a sparkling river, there lived a young girl named Emma. She had always been curious about the world beyond her village, dreaming of adventures and discoveries that awaited her. One sunny morning, Emma decided to explore the mysterious forest that bordered her home. As she ventured deeper into the woods, she discovered a hidden path that led to an enchanted clearing where magical creatures lived in harmony.',
+                'The old lighthouse stood majestically on the rocky cliff, its beacon cutting through the thick fog that rolled in from the ocean. Captain Morgan had been the lighthouse keeper for over thirty years, guiding countless ships safely to shore. Every evening, he would climb the spiral staircase to light the lamp, knowing that somewhere out in the darkness, sailors depended on his vigilance. Tonight was different, however, as a fierce storm approached the coast with unprecedented fury.'
+            ],
+            articles: [
+                'Climate change continues to be one of the most pressing issues of our time, affecting ecosystems, weather patterns, and human societies worldwide. Scientists have documented rising global temperatures, melting ice caps, and increasing frequency of extreme weather events. Governments and organizations are implementing various strategies to reduce carbon emissions and promote sustainable practices. Individual actions, such as using renewable energy, reducing waste, and supporting eco-friendly products, also play a crucial role in addressing this global challenge.',
+                'The rapid advancement of artificial intelligence technology is transforming industries and reshaping the future of work. Machine learning algorithms can now perform complex tasks that were once exclusive to human intelligence, from medical diagnosis to financial analysis. While AI offers tremendous opportunities for innovation and efficiency, it also raises important questions about employment, privacy, and ethical considerations that society must address thoughtfully and proactively.'
+            ],
+            technical: [
+                'Software development methodologies have evolved significantly over the past decades, with agile frameworks becoming the industry standard for most organizations. The iterative approach of agile development allows teams to respond quickly to changing requirements and deliver value incrementally. Key principles include collaboration between cross-functional teams, continuous integration and deployment, regular retrospectives for process improvement, and maintaining a sustainable pace of development. Modern development practices also emphasize automated testing, code reviews, and documentation to ensure high-quality deliverables.',
+                'Database optimization is a critical aspect of application performance that requires careful consideration of indexing strategies, query optimization, and data modeling. Proper indexing can dramatically improve query execution times, but excessive indexing can slow down write operations. Database administrators must balance read and write performance while considering storage requirements and maintenance overhead. Advanced techniques such as partitioning, caching, and replication can further enhance database performance for large-scale applications.'
+            ]
+        };
+
+        function generateParagraphs(category) {
+            const paragraphs = paragraphSets[category];
+            const selectedParagraph = paragraphs[Math.floor(Math.random() * paragraphs.length)];
+            document.getElementById('paragraph-display').textContent = selectedParagraph;
+        }
+
+        // Practice timing and stats functions
+        let practiceStartTime = null;
+        let practiceTimer = null;
+
+        function startPractice() {
+            practiceStartTime = new Date();
+            practiceTimer = setInterval(updateTimer, 1000);
+        }
+
+        function startSentencePractice() {
+            startPractice();
+        }
+
+        function startParagraphPractice() {
+            startPractice();
+        }
+
+        function updateTimer() {
+            if (practiceStartTime) {
+                const elapsed = Math.floor((new Date() - practiceStartTime) / 1000);
+                const minutes = Math.floor(elapsed / 60);
+                const seconds = elapsed % 60;
+                const timeStr = `${minutes}:${seconds.toString().padStart(2, '0')}`;
+                
+                document.getElementById('word-time').textContent = timeStr;
+                document.getElementById('sentence-time').textContent = timeStr;
+                document.getElementById('paragraph-time').textContent = timeStr;
+            }
+        }
+
+        function resetPractice() {
+            clearInterval(practiceTimer);
+            practiceStartTime = null;
+            document.getElementById('word-input').value = '';
+            document.getElementById('word-time').textContent = '0:00';
+            document.getElementById('words-typed').textContent = '0';
+            document.getElementById('word-accuracy').textContent = '100%';
+            document.getElementById('word-speed').textContent = '0';
+        }
+
+        function resetSentencePractice() {
+            clearInterval(practiceTimer);
+            practiceStartTime = null;
+            document.getElementById('sentence-input').value = '';
+            document.getElementById('sentence-time').textContent = '0:00';
+            document.getElementById('sentences-typed').textContent = '0';
+            document.getElementById('sentence-accuracy').textContent = '100%';
+            document.getElementById('sentence-speed').textContent = '0';
+        }
+
+        function resetParagraphPractice() {
+            clearInterval(practiceTimer);
+            practiceStartTime = null;
+            document.getElementById('paragraph-input').value = '';
+            document.getElementById('paragraph-time').textContent = '0:00';
+            document.getElementById('chars-typed').textContent = '0';
+            document.getElementById('paragraph-accuracy').textContent = '100%';
+            document.getElementById('paragraph-speed').textContent = '0';
+        }
+
+        // Input monitoring for real-time stats
+        document.getElementById('word-input').addEventListener('input', function() {
+            const typed = this.value;
+            const target = document.getElementById('word-display').textContent;
+            updateWordStats(typed, target);
+        });
+
+        document.getElementById('sentence-input').addEventListener('input', function() {
+            const typed = this.value;
+            const target = document.getElementById('sentence-display').textContent;
+            updateSentenceStats(typed, target);
+        });
+
+        document.getElementById('paragraph-input').addEventListener('input', function() {
+            const typed = this.value;
+            const target = document.getElementById('paragraph-display').textContent;
+            updateParagraphStats(typed, target);
+        });
+
+        function updateWordStats(typed, target) {
+            const words = typed.trim().split(/\s+/).filter(word => word.length > 0);
+            document.getElementById('words-typed').textContent = words.length;
+            
+            // Calculate accuracy and speed
+            const accuracy = calculateAccuracy(typed, target);
+            document.getElementById('word-accuracy').textContent = accuracy + '%';
+            
+            if (practiceStartTime) {
+                const elapsed = (new Date() - practiceStartTime) / 1000 / 60; // minutes
+                const wpm = Math.round(words.length / elapsed) || 0;
+                document.getElementById('word-speed').textContent = wpm;
+            }
+        }
+
+        function updateSentenceStats(typed, target) {
+            const sentences = typed.split('.').filter(s => s.trim().length > 0);
+            document.getElementById('sentences-typed').textContent = sentences.length;
+            
+            const accuracy = calculateAccuracy(typed, target);
+            document.getElementById('sentence-accuracy').textContent = accuracy + '%';
+            
+            if (practiceStartTime) {
+                const elapsed = (new Date() - practiceStartTime) / 1000 / 60;
+                const words = typed.trim().split(/\s+/).length;
+                const wpm = Math.round(words / elapsed) || 0;
+                document.getElementById('sentence-speed').textContent = wpm;
+            }
+        }
+
+        function updateParagraphStats(typed, target) {
+            document.getElementById('chars-typed').textContent = typed.length;
+            
+            const accuracy = calculateAccuracy(typed, target);
+            document.getElementById('paragraph-accuracy').textContent = accuracy + '%';
+            
+            if (practiceStartTime) {
+                const elapsed = (new Date() - practiceStartTime) / 1000 / 60;
+                const words = typed.trim().split(/\s+/).length;
+                const wpm = Math.round(words / elapsed) || 0;
+                document.getElementById('paragraph-speed').textContent = wpm;
+            }
+        }
+
+        function calculateAccuracy(typed, target) {
+            if (typed.length === 0) return 100;
+            
+            let correct = 0;
+            const minLength = Math.min(typed.length, target.length);
+            
+            for (let i = 0; i < minLength; i++) {
+                if (typed[i] === target[i]) {
+                    correct++;
+                }
+            }
+            
+            return Math.round((correct / typed.length) * 100);
+        }
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Typing Certification - Imtiaz Typing Master</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .certification-levels {
+            display: flex;
+            gap: 20px;
+            margin: 30px 0;
+            overflow-x: auto;
+            padding: 10px 0;
+        }
+        .cert-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            transition: transform 0.3s ease;
+            min-width: 280px;
+            flex-shrink: 0;
+        }
+        .cert-card:hover {
+            transform: translateY(-5px);
+        }
+        .cert-badge {
+            font-size: 60px;
+            margin-bottom: 15px;
+        }
+        .cert-requirement {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 25px;
+            font-weight: 600;
+            margin: 15px 0;
+            display: inline-block;
+        }
+        .cert-features {
+            text-align: left;
+            margin: 20px 0;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 20px;
+            border-radius: 10px;
+        }
+        .cert-features p {
+            margin: 8px 0;
+            color: #f0f0f0;
+        }
+        .cert-btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 15px 0;
+            transition: all 0.3s ease;
+        }
+        .bronze-btn {
+            background: linear-gradient(135deg, #cd7f32, #b8860b);
+            color: white;
+        }
+        .silver-btn {
+            background: linear-gradient(135deg, #c0c0c0, #a8a8a8);
+            color: #333;
+        }
+        .gold-btn {
+            background: linear-gradient(135deg, #ffd700, #ffb347);
+            color: #333;
+        }
+        .diamond-btn {
+            background: linear-gradient(135deg, #b9f2ff, #00d4ff);
+            color: #333;
+        }
+        .cert-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        .cert-status {
+            font-size: 14px;
+            color: #ff6b6b;
+            font-weight: 600;
+        }
+        .cert-status.completed {
+            color: #51cf66;
+        }
+        .cert-benefits {
+            margin-top: 50px;
+            text-align: center;
+        }
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        .benefit-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 25px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+        .benefit-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+        .test-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+        }
+        .test-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 40px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 90%;
+            overflow-y: auto;
+        }
+        .test-text {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 16px;
+            line-height: 1.6;
+            margin: 20px 0;
+            color: white;
+        }
+        .test-input {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 16px;
+            background: rgba(255, 255, 255, 0.9);
+            color: #333;
+        }
+        .test-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .test-stat {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            color: white;
+        }
+        .close-btn {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            float: right;
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <div class="logo">
+            <div class="logo-icon">I</div>
+            <span class="logo-text">Imtiaz Typing Master</span>
+        </div>
+        
+        <nav class="nav-menu">
+            <div class="nav-row">
+                <a href="index.html" class="nav-item">Typing Test</a>
+                <a href="typing-practice.html" class="nav-item">Typing Practice</a>
+                <a href="typing-lessons.html" class="nav-item">Typing Lessons</a>
+            </div>
+            <div class="nav-row">
+                <a href="tricky-keys.html" class="nav-item">Tricky Keys</a>
+                <a href="typing-benchmark.html" class="nav-item">Typing Benchmark</a>
+                <a href="#" class="nav-item active">Typing Certification</a>
+            </div>
+            <div class="nav-row">
+                <a href="bigram-blitz.html" class="nav-item">Bigram Blitz</a>
+                <a href="typing-games.html" class="nav-item">Typing Games</a>
+                <a href="typing-challenge.html" class="nav-item">Typing Challenge</a>
+            </div>
+            <div class="nav-row">
+                <a href="profile.html" class="nav-item">👤 Profile</a>
+                <a href="chatbot.html" class="nav-item">🤖 AI Chat</a>
+            </div>
+        </nav>
+        
+        <div class="user-section">
+            <button class="login-btn">Login</button>
+        </div>
+        
+        <div class="creator-info">
+            <p>Created by Imtiaz Hussain</p>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="typing-test-container">
+            <div class="hero-header">
+                <div class="hero-icon">🏆</div>
+                <h1>Typing Certification</h1>
+                <p>Get certified for your typing skills and boost your resume</p>
+            </div>
+            
+            <div class="certification-levels">
+                <div class="cert-card">
+                    <div class="cert-badge bronze">🥉</div>
+                    <h3>Basic Certification</h3>
+                    <div class="cert-requirement">30+ WPM • 90%+ Accuracy</div>
+                    <div class="cert-features">
+                        <p>✓ 5-minute typing test</p>
+                        <p>✓ Basic text passages</p>
+                        <p>✓ Downloadable certificate</p>
+                        <p>✓ LinkedIn badge</p>
+                    </div>
+                    <button class="cert-btn bronze-btn">Take Basic Test</button>
+                    <div class="cert-status">Not Attempted</div>
+                </div>
+                
+                <div class="cert-card">
+                    <div class="cert-badge silver">🥈</div>
+                    <h3>Intermediate Certification</h3>
+                    <div class="cert-requirement">50+ WPM • 95%+ Accuracy</div>
+                    <div class="cert-features">
+                        <p>✓ 10-minute typing test</p>
+                        <p>✓ Mixed content types</p>
+                        <p>✓ Professional certificate</p>
+                        <p>✓ Resume verification code</p>
+                    </div>
+                    <button class="cert-btn silver-btn">Take Intermediate Test</button>
+                    <div class="cert-status">Locked - Complete Basic First</div>
+                </div>
+                
+                <div class="cert-card">
+                    <div class="cert-badge gold">🥇</div>
+                    <h3>Advanced Certification</h3>
+                    <div class="cert-requirement">70+ WPM • 98%+ Accuracy</div>
+                    <div class="cert-features">
+                        <p>✓ 15-minute typing test</p>
+                        <p>✓ Technical content</p>
+                        <p>✓ Premium certificate</p>
+                        <p>✓ Industry recognition</p>
+                    </div>
+                    <button class="cert-btn gold-btn">Take Advanced Test</button>
+                    <div class="cert-status">Locked - Complete Intermediate First</div>
+                </div>
+                
+                <div class="cert-card">
+                    <div class="cert-badge diamond">💎</div>
+                    <h3>Expert Certification</h3>
+                    <div class="cert-requirement">90+ WPM • 99%+ Accuracy</div>
+                    <div class="cert-features">
+                        <p>✓ 20-minute typing test</p>
+                        <p>✓ Complex passages</p>
+                        <p>✓ Elite certificate</p>
+                        <p>✓ Hall of fame entry</p>
+                    </div>
+                    <button class="cert-btn diamond-btn">Take Expert Test</button>
+                    <div class="cert-status">Locked - Complete Advanced First</div>
+                </div>
+            </div>
+            
+            <div class="cert-benefits">
+                <h2>Certification Benefits</h2>
+                <div class="benefits-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 20px 0;">
+                    <div class="benefit-item">
+                        <div class="benefit-icon">📄</div>
+                        <h4>Resume Enhancement</h4>
+                        <p>Add verified typing skills to your professional profile with official certificates from Imtiaz Typing Master</p>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="benefit-icon">💼</div>
+                        <h4>Career Opportunities</h4>
+                        <p>Qualify for data entry, administrative, and office positions with certified typing credentials</p>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="benefit-icon">🎖️</div>
+                        <h4>Industry Recognition</h4>
+                        <p>Certificates signed by Imtiaz Hussain, recognized by employers worldwide for professional validation</p>
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin: 30px 0;">
+                    <button onclick="showCertificate('Advanced', 65, 96)" style="background: linear-gradient(135deg, #ffd700, #ffb347); color: #333; border: none; padding: 15px 30px; border-radius: 25px; cursor: pointer; font-size: 16px; font-weight: 600;">🏆 Preview Certificate Sample</button>
+                    <br><br>
+                    <button onclick="showDemoCertificate()" style="background: linear-gradient(135deg, #51cf66, #40c057); color: white; border: none; padding: 15px 30px; border-radius: 25px; cursor: pointer; font-size: 16px; font-weight: 600;">📜 Full Certificate Preview</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Test Modal -->
+    <div id="testModal" class="test-modal">
+        <div class="test-content">
+            <button class="close-btn" onclick="closeTest()">✕ Close</button>
+            <h2 id="testTitle">Certification Test</h2>
+            <div class="test-stats">
+                <div class="test-stat">
+                    <div>Time</div>
+                    <div id="testTime">5:00</div>
+                </div>
+                <div class="test-stat">
+                    <div>WPM</div>
+                    <div id="testWPM">0</div>
+                </div>
+                <div class="test-stat">
+                    <div>Accuracy</div>
+                    <div id="testAccuracy">100%</div>
+                </div>
+                <div class="test-stat">
+                    <div>Progress</div>
+                    <div id="testProgress">0%</div>
+                </div>
+            </div>
+            <div id="testText" class="test-text"></div>
+            <textarea id="testInput" class="test-input" placeholder="Start typing here..."></textarea>
+            <div style="margin-top: 20px;">
+                <button id="startTestBtn" onclick="startCertTest()" style="background: #51cf66; color: white; border: none; padding: 15px 30px; border-radius: 25px; cursor: pointer; margin-right: 10px;">Start Test</button>
+                <button onclick="closeTest()" style="background: #ff6b6b; color: white; border: none; padding: 15px 30px; border-radius: 25px; cursor: pointer;">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentUser = JSON.parse(localStorage.getItem('typingTestUser')) || { username: 'Test User' };
+        let currentTest = null;
+        let testStartTime = null;
+        let testTimer = null;
+        let testDuration = 0;
+        
+        const certificationTests = {
+            basic: {
+                title: 'Basic Certification Test',
+                duration: 5,
+                requiredWPM: 30,
+                requiredAccuracy: 90,
+                text: 'The quick brown fox jumps over the lazy dog. This sentence contains every letter of the alphabet and is commonly used for typing practice. Good typing skills are essential in today\'s digital world. Practice regularly to improve your speed and accuracy. Remember to maintain proper posture and finger placement while typing. The home row keys are the foundation of touch typing. Keep your wrists straight and fingers curved. Take breaks to avoid strain and fatigue.'
+            },
+            intermediate: {
+                title: 'Intermediate Certification Test',
+                duration: 10,
+                requiredWPM: 50,
+                requiredAccuracy: 95,
+                text: 'Professional communication requires excellent typing skills and attention to detail. In the modern workplace, employees are expected to type efficiently while maintaining high accuracy standards. Email correspondence, document preparation, and data entry are common tasks that benefit from strong typing abilities. Developing muscle memory through consistent practice allows typists to focus on content rather than individual keystrokes. Advanced typists can seamlessly switch between different types of content, from technical documentation to creative writing, while maintaining their speed and precision.'
+            },
+            advanced: {
+                title: 'Advanced Certification Test',
+                duration: 15,
+                requiredWPM: 70,
+                requiredAccuracy: 98,
+                text: 'Software development methodologies have evolved significantly over the past decades, with agile frameworks becoming the industry standard for most organizations. The iterative approach of agile development allows teams to respond quickly to changing requirements and deliver value incrementally. Key principles include collaboration between cross-functional teams, continuous integration and deployment, regular retrospectives for process improvement, and maintaining a sustainable pace of development. Modern development practices also emphasize automated testing, code reviews, and comprehensive documentation to ensure high-quality deliverables that meet both functional and non-functional requirements.'
+            },
+            expert: {
+                title: 'Expert Certification Test',
+                duration: 20,
+                requiredWPM: 90,
+                requiredAccuracy: 99,
+                text: 'Quantum computing represents a paradigm shift in computational capabilities, leveraging quantum mechanical phenomena such as superposition and entanglement to process information in fundamentally different ways than classical computers. While classical bits exist in definitive states of 0 or 1, quantum bits (qubits) can exist in superposition states, enabling quantum computers to explore multiple solution paths simultaneously. This quantum parallelism, combined with quantum algorithms like Shor\'s algorithm for factoring large numbers and Grover\'s algorithm for searching unsorted databases, promises exponential speedups for specific computational problems. However, quantum systems are extremely sensitive to environmental interference, requiring sophisticated error correction mechanisms and ultra-low temperature operating conditions to maintain quantum coherence.'
+            }
+        };
+        
+        function openTest(level) {
+            const test = certificationTests[level];
+            if (!test) return;
+            
+            currentTest = test;
+            testDuration = test.duration;
+            
+            document.getElementById('testTitle').textContent = test.title;
+            document.getElementById('testText').textContent = test.text;
+            document.getElementById('testTime').textContent = `${test.duration}:00`;
+            document.getElementById('testWPM').textContent = '0';
+            document.getElementById('testAccuracy').textContent = '100%';
+            document.getElementById('testProgress').textContent = '0%';
+            document.getElementById('testInput').value = '';
+            document.getElementById('testInput').disabled = true;
+            document.getElementById('startTestBtn').style.display = 'inline-block';
+            
+            document.getElementById('testModal').style.display = 'block';
+        }
+        
+        function closeTest() {
+            document.getElementById('testModal').style.display = 'none';
+            if (testTimer) {
+                clearInterval(testTimer);
+                testTimer = null;
+            }
+            testStartTime = null;
+            currentTest = null;
+        }
+        
+        function startCertTest() {
+            testStartTime = new Date();
+            document.getElementById('testInput').disabled = false;
+            document.getElementById('testInput').focus();
+            document.getElementById('startTestBtn').style.display = 'none';
+            
+            testTimer = setInterval(updateTestStats, 1000);
+        }
+        
+        function updateTestStats() {
+            if (!testStartTime || !currentTest) return;
+            
+            const elapsed = Math.floor((new Date() - testStartTime) / 1000);
+            const remaining = (testDuration * 60) - elapsed;
+            
+            if (remaining <= 0) {
+                finishTest();
+                return;
+            }
+            
+            const minutes = Math.floor(remaining / 60);
+            const seconds = remaining % 60;
+            document.getElementById('testTime').textContent = `${minutes}:${seconds.toString().padStart(2, '0')}`;
+            
+            const typed = document.getElementById('testInput').value;
+            const target = currentTest.text;
+            
+            // Calculate WPM
+            const words = typed.trim().split(/\s+/).length;
+            const elapsedMinutes = elapsed / 60;
+            const wpm = elapsedMinutes > 0 ? Math.round(words / elapsedMinutes) : 0;
+            document.getElementById('testWPM').textContent = wpm;
+            
+            // Calculate Accuracy
+            const accuracy = calculateAccuracy(typed, target);
+            document.getElementById('testAccuracy').textContent = accuracy + '%';
+            
+            // Calculate Progress
+            const progress = Math.round((typed.length / target.length) * 100);
+            document.getElementById('testProgress').textContent = Math.min(progress, 100) + '%';
+        }
+        
+        function calculateAccuracy(typed, target) {
+            if (typed.length === 0) return 100;
+            
+            let correct = 0;
+            const minLength = Math.min(typed.length, target.length);
+            
+            for (let i = 0; i < minLength; i++) {
+                if (typed[i] === target[i]) {
+                    correct++;
+                }
+            }
+            
+            return Math.round((correct / typed.length) * 100);
+        }
+        
+        function finishTest() {
+            clearInterval(testTimer);
+            testTimer = null;
+            
+            const typed = document.getElementById('testInput').value;
+            const wpm = parseInt(document.getElementById('testWPM').textContent);
+            const accuracy = parseInt(document.getElementById('testAccuracy').textContent);
+            
+            const passed = wpm >= currentTest.requiredWPM && accuracy >= currentTest.requiredAccuracy;
+            
+            if (passed) {
+                alert(`Congratulations! You passed the ${currentTest.title}!\nWPM: ${wpm} (Required: ${currentTest.requiredWPM})\nAccuracy: ${accuracy}% (Required: ${currentTest.requiredAccuracy}%)`);
+            } else {
+                alert(`Test completed, but requirements not met.\nWPM: ${wpm} (Required: ${currentTest.requiredWPM})\nAccuracy: ${accuracy}% (Required: ${currentTest.requiredAccuracy}%)\nPlease practice more and try again.`);
+            }
+            
+            closeTest();
+        }
+        
+        function generateCertificate(level, wpm, accuracy) {
+            const userName = (currentUser && currentUser.username) ? currentUser.username : 'Test User';
+            const today = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+            
+            const certificateHTML = `
+                <div style="width: 850px; height: 650px; background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%); color: white; padding: 0; font-family: 'Times New Roman', serif; position: relative; border: 15px solid #ffd700; box-shadow: 0 0 50px rgba(0,0,0,0.5); margin: 20px auto;">
+                    <div style="background: rgba(255,255,255,0.1); border: 5px solid #fff; margin: 20px; padding: 40px; height: calc(100% - 80px); display: flex; flex-direction: column; justify-content: space-between; backdrop-filter: blur(10px);">
+                        <div style="text-align: center;">
+                            <div style="background: linear-gradient(45deg, #ffd700, #ffb347); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+                                <h1 style="font-size: 42px; margin: 0; font-weight: bold; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); color: #ffd700;">IMTIAZ TYPING MASTER</h1>
+                            </div>
+                            <div style="width: 100px; height: 3px; background: #ffd700; margin: 10px auto;"></div>
+                            <h2 style="font-size: 32px; margin: 15px 0; color: #fff; font-style: italic;">Certificate of Achievement</h2>
+                            
+                            <p style="font-size: 20px; margin: 30px 0; color: #f0f0f0;">This is to certify that</p>
+                            
+                            <div style="background: rgba(255,255,255,0.2); padding: 15px; border-radius: 10px; margin: 20px 0;">
+                                <h3 style="font-size: 38px; margin: 0; color: #ffd700; text-transform: uppercase; letter-spacing: 2px; text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">${userName}</h3>
+                            </div>
+                            
+                            <p style="font-size: 20px; margin: 25px 0; color: #f0f0f0;">has successfully completed the</p>
+                            
+                            <h4 style="font-size: 28px; margin: 20px 0; color: #ffd700; text-transform: uppercase; letter-spacing: 1px;">${level} TYPING CERTIFICATION</h4>
+                            
+                            <div style="display: flex; justify-content: center; gap: 40px; margin: 25px 0;">
+                                <div style="text-align: center; background: rgba(255,255,255,0.1); padding: 15px; border-radius: 10px;">
+                                    <div style="font-size: 24px; font-weight: bold; color: #51cf66;">${wpm} WPM</div>
+                                    <div style="font-size: 14px; color: #f0f0f0;">Typing Speed</div>
+                                </div>
+                                <div style="text-align: center; background: rgba(255,255,255,0.1); padding: 15px; border-radius: 10px;">
+                                    <div style="font-size: 24px; font-weight: bold; color: #ffd43b;">${accuracy}%</div>
+                                    <div style="font-size: 14px; color: #f0f0f0;">Accuracy</div>
+                                </div>
+                            </div>
+                            
+                            <p style="font-size: 16px; margin: 20px 0; color: #f0f0f0; font-style: italic;">Awarded on ${today}</p>
+                        </div>
+                        
+                        <div style="display: flex; justify-content: space-between; align-items: end; margin-top: 30px;">
+                            <div style="text-align: left;">
+                                <div style="border-top: 3px solid #ffd700; width: 250px; margin-bottom: 8px;"></div>
+                                <p style="margin: 2px 0; font-size: 16px; font-weight: bold; color: #ffd700;">Imtiaz Hussain</p>
+                                <p style="margin: 2px 0; font-size: 14px; color: #f0f0f0;">Founder & AI Developer</p>
+                                <p style="margin: 2px 0; font-size: 13px; color: #f0f0f0;">imtiazhussian250@gmail.com</p>
+                                <p style="margin: 2px 0; font-size: 13px; color: #f0f0f0;">+92 300 6557250</p>
+                            </div>
+                            
+                            <div style="text-align: center;">
+                                <div style="width: 90px; height: 90px; border: 4px solid #ffd700; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: bold; margin: 0 auto 8px; background: rgba(255,215,0,0.2); color: #ffd700;">OFFICIAL<br>SEAL</div>
+                                <p style="margin: 0; font-size: 12px; color: #f0f0f0;">Verified Certification</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            // Create and show certificate modal
+            const modal = document.createElement('div');
+            modal.id = 'certificateModal';
+            modal.style.cssText = 'position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); z-index: 10001; display: flex; align-items: center; justify-content: center; padding: 20px; overflow: auto;';
+            
+            modal.innerHTML = `
+                <div style="background: #fff; padding: 30px; border-radius: 15px; max-width: 95%; max-height: 95%; overflow: auto; box-shadow: 0 0 50px rgba(255,215,0,0.3);">
+                    <div style="text-align: center; margin-bottom: 20px;">
+                        <h2 style="color: #333; margin: 0 0 10px 0;">🏆 Congratulations! Your Certificate is Ready</h2>
+                        <p style="color: #666; margin: 0;">You can download or print this certificate for your records</p>
+                    </div>
+                    ${certificateHTML}
+                    <div style="text-align: center; margin-top: 30px; display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+                        <button onclick="downloadCertificate()" style="background: linear-gradient(135deg, #51cf66, #40c057); color: white; border: none; padding: 15px 30px; border-radius: 25px; cursor: pointer; font-size: 16px; font-weight: 600;">📥 Download Certificate</button>
+                        <button onclick="printCertificate()" style="background: linear-gradient(135deg, #339af0, #228be6); color: white; border: none; padding: 15px 30px; border-radius: 25px; cursor: pointer; font-size: 16px; font-weight: 600;">🖨️ Print Certificate</button>
+                        <button onclick="document.getElementById('certificateModal').remove()" style="background: linear-gradient(135deg, #ff6b6b, #fa5252); color: white; border: none; padding: 15px 30px; border-radius: 25px; cursor: pointer; font-size: 16px; font-weight: 600;">✕ Close</button>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+            
+            // Store certificate data
+            window.certificateData = { level, wpm, accuracy, userName, date: today };
+        }
+        
+        function downloadCertificate() {
+            const data = window.certificateData;
+            const certificateText = `
+===============================================================
+                    IMTIAZ TYPING MASTER
+                 CERTIFICATE OF ACHIEVEMENT
+===============================================================
+
+This is to certify that
+
+                    ${data.userName.toUpperCase()}
+
+has successfully completed the
+
+            ${data.level.toUpperCase()} TYPING CERTIFICATION
+
+with exceptional performance:
+
+    • Typing Speed: ${data.wpm} Words Per Minute
+    • Accuracy Rate: ${data.accuracy}%
+    • Test Date: ${data.date}
+
+This certificate validates the holder's proficiency in
+touch typing and qualifies them for professional
+positions requiring advanced typing skills.
+
+---------------------------------------------------------------
+Imtiaz Hussain
+Founder & AI Developer
+Imtiaz Typing Master
+
+Contact Information:
+📧 Email: imtiazhussian250@gmail.com
+📱 Phone: +92 300 6557250
+
+Official Certification - Verified Achievement
+===============================================================
+
+Certificate ID: ITM-${data.level.toUpperCase()}-${Date.now()}
+Issued: ${data.date}
+Valid: Lifetime
+
+            `;
+            
+            const blob = new Blob([certificateText], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${data.userName.replace(/\s+/g, '_')}_${data.level}_Typing_Certificate.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            alert('📥 Certificate downloaded successfully!\n\nYou can now:\n• Add it to your resume\n• Share with employers\n• Print for your records');
+        }
+        
+        function printCertificate() {
+            window.print();
+        }
+        
+        function finishTest() {
+            clearInterval(testTimer);
+            testTimer = null;
+            
+            const typed = document.getElementById('testInput').value;
+            const wpm = parseInt(document.getElementById('testWPM').textContent);
+            const accuracy = parseInt(document.getElementById('testAccuracy').textContent);
+            
+            const passed = wpm >= currentTest.requiredWPM && accuracy >= currentTest.requiredAccuracy;
+            
+            document.getElementById('testInput').disabled = true;
+            
+            if (passed) {
+                alert(`🎉 Congratulations! You passed the ${currentTest.title}!\n\n📊 Your Results:\nWPM: ${wpm} (Required: ${currentTest.requiredWPM})\nAccuracy: ${accuracy}% (Required: ${currentTest.requiredAccuracy}%)\n\n🏆 You will receive your certificate now!`);
+                
+                // Generate certificate immediately
+                closeTest();
+                setTimeout(() => {
+                    const level = currentTest.title.toLowerCase().replace(' certification test', '');
+                    generateCertificate(level, wpm, accuracy);
+                }, 500);
+                
+            } else {
+                alert(`❌ Test completed, but requirements not met.\n\n📊 Your Results:\nWPM: ${wpm} (Required: ${currentTest.requiredWPM})\nAccuracy: ${accuracy}% (Required: ${currentTest.requiredAccuracy}%)\n\n💪 Please practice more and try again!`);
+                closeTest();
+            }
+        }
+        
+        function showDemoCertificate() {
+            generateCertificate('advanced', 65, 96);
+        }
+        
+        // Simple certificate function that works
+        function showCertificate(level, wpm, accuracy) {
+            const userName = 'Demo User';
+            const today = new Date().toLocaleDateString();
+            
+            alert(`🏆 CERTIFICATE GENERATED! 🏆\n\n` +
+                  `IMTIAZ TYPING MASTER\n` +
+                  `CERTIFICATE OF ACHIEVEMENT\n\n` +
+                  `This certifies that:\n` +
+                  `${userName}\n\n` +
+                  `Has completed ${level.toUpperCase()} CERTIFICATION\n` +
+                  `Speed: ${wpm} WPM\n` +
+                  `Accuracy: ${accuracy}%\n` +
+                  `Date: ${today}\n\n` +
+                  `Signed by: Imtiaz Hussain\n` +
+                  `AI Developer\n` +
+                  `imtiazhussian250@gmail.com\n` +
+                  `+92 300 6557250`);
+        }
+        
+        // Add event listeners to certification buttons
+        document.addEventListener('DOMContentLoaded', function() {
+            const buttons = document.querySelectorAll('.cert-btn');
+            buttons.forEach((btn, index) => {
+                const levels = ['basic', 'intermediate', 'advanced', 'expert'];
+                btn.addEventListener('click', () => openTest(levels[index]));
+            });
+        });
+        
+        // Ensure currentUser exists for certificate generation
+        if (typeof currentUser === 'undefined') {
+            let currentUser = JSON.parse(localStorage.getItem('typingTestUser')) || { username: 'Test User' };
+        }
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>

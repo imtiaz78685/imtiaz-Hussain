@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TypingTest.com - Advanced Typing Master</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="sidebar">
+        <div class="logo">
+            <div class="logo-icon">I</div>
+            <span class="logo-text">Imtiaz Typing Master</span>
+        </div>
+        
+        <nav class="nav-menu">
+            <div class="nav-row">
+                <a href="#" class="nav-item active" onclick="showPage('typing-test')">Typing Test</a>
+                <a href="typing-practice.html" class="nav-item">Typing Practice</a>
+                <a href="typing-lessons.html" class="nav-item">Typing Lessons</a>
+            </div>
+            <div class="nav-row">
+                <a href="tricky-keys.html" class="nav-item">Tricky Keys</a>
+                <a href="typing-benchmark.html" class="nav-item">Typing Benchmark</a>
+                <a href="typing-certification.html" class="nav-item">Typing Certification</a>
+            </div>
+            <div class="nav-row">
+                <a href="bigram-blitz.html" class="nav-item">Bigram Blitz</a>
+                <a href="typing-games.html" class="nav-item">Typing Games</a>
+                <a href="typing-challenge.html" class="nav-item">Typing Challenge</a>
+            </div>
+            <div class="nav-row">
+                <a href="profile.html" class="nav-item">👤 Profile</a>
+                <a href="chatbot.html" class="nav-item">🤖 AI Chat</a>
+            </div>
+        </nav>
+        
+        <div class="user-section">
+            <div id="userInfo" class="user-info" style="display: none;">
+                <div class="user-avatar">👤</div>
+                <span id="userName">Guest</span>
+                <button onclick="logout()" class="login-btn" style="margin-left: 10px; font-size: 0.8em;">Logout</button>
+            </div>
+            <button id="loginBtn" class="login-btn" onclick="showLogin()">Login</button>
+        </div>
+        
+        <div class="creator-info">
+            <p>Created by Imtiaz Hussain</p>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <!-- Typing Test Page -->
+        <div id="typing-test" class="page active">
+            <div class="typing-test-container">
+                <div class="hero-header">
+                    <div class="hero-icon">⚡</div>
+                    <h1>Test Your Typing Speed</h1>
+                    <p>Join millions of users improving their typing skills daily</p>
+                </div>
+                
+                <div class="test-configuration">
+                    <div class="config-row">
+                        <div class="config-section">
+                            <h3>⏱️ Test Duration</h3>
+                            <div class="duration-options">
+                                <button class="duration-btn" data-duration="1" onclick="selectDuration(this, 1)">1 min</button>
+                                <button class="duration-btn" data-duration="3" onclick="selectDuration(this, 3)">3 min</button>
+                                <button class="duration-btn" data-duration="5" onclick="selectDuration(this, 5)">5 min</button>
+                                <button class="duration-btn" data-duration="10" onclick="selectDuration(this, 10)">10 min</button>
+                            </div>
+                        </div>
+                        
+                        <div class="config-section">
+                            <h3>📝 Text Type</h3>
+                            <div class="text-type-options">
+                                <button class="text-type-btn" data-type="easy" onclick="selectTextType(this, 'easy')">Easy</button>
+                                <button class="text-type-btn" data-type="medium" onclick="selectTextType(this, 'medium')">Medium</button>
+                                <button class="text-type-btn" data-type="hard" onclick="selectTextType(this, 'hard')">Hard</button>
+                                <button class="text-type-btn" data-type="programming" onclick="selectTextType(this, 'programming')">Code</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="start-section">
+                        <button onclick="startTypingTest()" class="main-start-btn">
+                            <span class="btn-icon">🚀</span>
+                            <span class="btn-text">START TYPING TEST</span>
+                        </button>
+                        <p class="start-hint">Press the button above or hit Enter to begin</p>
+                    </div>
+                </div>
+                
+                <div class="features-preview">
+                    <div class="feature-item">
+                        <div class="feature-icon">📊</div>
+                        <h4>Real-time Stats</h4>
+                        <p>Track WPM and accuracy</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">⌨️</div>
+                        <h4>Virtual Keyboard</h4>
+                        <p>Visual key highlighting</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">🏆</div>
+                        <h4>Progress Tracking</h4>
+                        <p>Save your best scores</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Test Interface -->
+        <div id="testInterface" class="test-interface" style="display: none;">
+            <div class="test-header">
+                <div class="test-info">
+                    <span id="testMode">1 Minute Test</span>
+                    <span id="testType">Medium Text</span>
+                </div>
+                <div class="test-stats">
+                    <div class="stat">
+                        <span class="stat-label">WPM</span>
+                        <span class="stat-value" id="wpm">0</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Accuracy</span>
+                        <span class="stat-value" id="accuracy">100%</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Time</span>
+                        <span class="stat-value" id="timer">1:00</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="test-content">
+                <div id="textDisplay" class="text-display">Click "Start Test" to begin typing...</div>
+                <textarea id="textInput" class="text-input" placeholder="Start typing here..." disabled></textarea>
+                
+                <div class="test-controls">
+                    <button onclick="restartTest()" class="control-btn">🔄 Restart</button>
+                    <button onclick="backToHome()" class="control-btn">🏠 Back to Home</button>
+                    <button onclick="toggleKeyboard()" class="control-btn" id="keyboardToggle">⌨️ Show Keyboard</button>
+                </div>
+                
+                <!-- Virtual Keyboard -->
+                <div id="virtualKeyboard" class="virtual-keyboard" style="display: none;">
+                    <div class="keyboard-row">
+                        <div class="key" data-key="q">Q</div>
+                        <div class="key" data-key="w">W</div>
+                        <div class="key" data-key="e">E</div>
+                        <div class="key" data-key="r">R</div>
+                        <div class="key" data-key="t">T</div>
+                        <div class="key" data-key="y">Y</div>
+                        <div class="key" data-key="u">U</div>
+                        <div class="key" data-key="i">I</div>
+                        <div class="key" data-key="o">O</div>
+                        <div class="key" data-key="p">P</div>
+                    </div>
+                    <div class="keyboard-row">
+                        <div class="key home-key" data-key="a">A</div>
+                        <div class="key home-key" data-key="s">S</div>
+                        <div class="key home-key" data-key="d">D</div>
+                        <div class="key home-key" data-key="f">F</div>
+                        <div class="key" data-key="g">G</div>
+                        <div class="key" data-key="h">H</div>
+                        <div class="key home-key" data-key="j">J</div>
+                        <div class="key home-key" data-key="k">K</div>
+                        <div class="key home-key" data-key="l">L</div>
+                    </div>
+                    <div class="keyboard-row">
+                        <div class="key" data-key="z">Z</div>
+                        <div class="key" data-key="x">X</div>
+                        <div class="key" data-key="c">C</div>
+                        <div class="key" data-key="v">V</div>
+                        <div class="key" data-key="b">B</div>
+                        <div class="key" data-key="n">N</div>
+                        <div class="key" data-key="m">M</div>
+                    </div>
+                    <div class="keyboard-row">
+                        <div class="key key-space" data-key=" ">Space</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- All Other Pages -->
+        <div id="typing-practice" class="page">
+            <div class="practice-content">
+                <h1>Typing Practice</h1>
+                <p>Improve your typing skills with guided practice sessions</p>
+                <div class="practice-modes">
+                    <div class="practice-card">
+                        <h3>Word Practice</h3>
+                        <p>Practice common words and improve accuracy</p>
+                        <button class="practice-btn" onclick="window.location.href='word-practice.html'">Start Practice</button>
+                    </div>
+                    <div class="practice-card">
+                        <h3>Sentence Practice</h3>
+                        <p>Type complete sentences with proper punctuation</p>
+                        <button class="practice-btn" onclick="window.location.href='sentence-practice.html'">Start Practice</button>
+                    </div>
+                    <div class="practice-card">
+                        <h3>Paragraph Practice</h3>
+                        <p>Practice with longer texts and paragraphs</p>
+                        <button class="practice-btn" onclick="window.location.href='paragraph-practice.html'">Start Practice</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Results Modal -->
+    <div id="resultsModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close" onclick="hideResults()">&times;</span>
+            <h2>Test Results</h2>
+            <div class="results-content">
+                <div class="results-stats">
+                    <div class="result-stat">
+                        <span class="result-label">WPM</span>
+                        <span class="result-value" id="finalWpm">0</span>
+                    </div>
+                    <div class="result-stat">
+                        <span class="result-label">Accuracy</span>
+                        <span class="result-value" id="finalAccuracy">100%</span>
+                    </div>
+                    <div class="result-stat">
+                        <span class="result-label">Correct Words</span>
+                        <span class="result-value" id="correctWords">0</span>
+                    </div>
+                    <div class="result-stat">
+                        <span class="result-label">Wrong Words</span>
+                        <span class="result-value" id="wrongWords">0</span>
+                    </div>
+                </div>
+                <div class="results-actions">
+                    <button onclick="retakeTest()" class="action-btn primary">Retake Test</button>
+                    <button onclick="shareResults()" class="action-btn">Share Results</button>
+                    <button onclick="checkCertificate()" class="action-btn certificate-btn">🏆 Get Certificate</button>
+                    <button onclick="backToHome()" class="action-btn">Back to Home</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close" onclick="closeLogin()">&times;</span>
+            <h2>Login to Your Account</h2>
+            <form id="loginForm">
+                <input type="text" id="loginUsername" placeholder="Username" required>
+                <input type="password" id="loginPassword" placeholder="Password" required>
+                <button type="submit">Login</button>
+            </form>
+            <p>Don't have an account? <a href="#" onclick="showRegister()">Register here</a></p>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close" onclick="closeRegister()">&times;</span>
+            <h2>Create New Account</h2>
+            <form id="registerForm">
+                <input type="text" id="registerUsername" placeholder="Username" required>
+                <input type="email" id="registerEmail" placeholder="Email" required>
+                <input type="password" id="registerPassword" placeholder="Password" required>
+                <button type="submit">Register</button>
+            </form>
+            <p>Already have an account? <a href="#" onclick="showLogin()">Login here</a></p>
+        </div>
+    </div>
+
+    <!-- Certificate Modal -->
+    <div id="certificateModal" class="modal" style="display: none;">
+        <div class="modal-content certificate-content">
+            <span class="close" onclick="closeCertificate()">&times;</span>
+            <div class="certificate-header">
+                <h2>🏆 Congratulations! Your Certificate is Ready</h2>
+                <p>You can download or print this certificate for your records</p>
+            </div>
+            
+            <div class="certificate" id="certificateDiv">
+                <div class="certificate-border">
+                    <div class="certificate-title">IMTIAZ TYPING MASTER</div>
+                    <div class="certificate-subtitle">Certificate of Achievement</div>
+                    
+                    <div class="certificate-body">
+                        <p>This is to certify that</p>
+                        <div class="recipient-name" id="certName">Imtiaz Hussain</div>
+                        <p>has successfully completed the</p>
+                        <div class="achievement-type">ADVANCED TYPING CERTIFICATION</div>
+                        
+                        <div class="stats-row">
+                            <div class="stat-item">
+                                <div class="stat-value" id="certWpm">65</div>
+                                <div class="stat-label">WPM<br>Typing Speed</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value" id="certAccuracy">96%</div>
+                                <div class="stat-label">Accuracy</div>
+                            </div>
+                        </div>
+                        
+                        <div class="award-date">Awarded on <span id="certDate">November 28, 2024</span></div>
+                    </div>
+                    
+                    <div class="certificate-footer">
+                        <div class="signature-section">
+                            <div class="signature-line">Imtiaz Hussain</div>
+                            <div class="signature-title">Founder & AI Developer</div>
+                            <div class="contact-info">
+                                <div>imtiazhussian250@gmail.com</div>
+                                <div>+92 300 6557250</div>
+                            </div>
+                        </div>
+                        <div class="seal-section">
+                            <div class="official-seal">
+                                <div class="seal-text">OFFICIAL<br>SEAL</div>
+                            </div>
+                            <div class="verification">Verified Certification</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="certificate-actions">
+                <button onclick="downloadCertificate()" class="cert-btn download-btn">
+                    📥 Download Certificate
+                </button>
+                <button onclick="printCertificate()" class="cert-btn print-btn">
+                    🖨️ Print Certificate
+                </button>
+                <button onclick="closeCertificate()" class="cert-btn back-btn">
+                    ← Back to Results
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Check login on page load
+        window.onload = function() {
+            checkLogin();
+            document.querySelector('[data-duration="1"]').classList.add('active');
+            document.querySelector('[data-type="medium"]').classList.add('active');
+        };
+        
+        function checkLogin() {
+            const loggedInUser = localStorage.getItem('loggedInUser');
+            if (!loggedInUser) {
+                showLogin();
+                return false;
+            } else {
+                document.getElementById('loginBtn').style.display = 'none';
+                document.getElementById('userInfo').style.display = 'block';
+                document.getElementById('userName').textContent = loggedInUser;
+                return true;
+            }
+        }
+        
+        function showLogin() {
+            document.getElementById('loginModal').style.display = 'block';
+        }
+        
+        function closeLogin() {
+            const loggedInUser = localStorage.getItem('loggedInUser');
+            if (!loggedInUser) {
+                alert('Please login to continue!');
+                return;
+            }
+            document.getElementById('loginModal').style.display = 'none';
+        }
+        
+        function showRegister() {
+            document.getElementById('loginModal').style.display = 'none';
+            document.getElementById('registerModal').style.display = 'block';
+        }
+        
+        function closeRegister() {
+            document.getElementById('registerModal').style.display = 'none';
+            showLogin();
+        }
+        
+        function logout() {
+            localStorage.clear();
+            document.getElementById('loginBtn').style.display = 'block';
+            document.getElementById('userInfo').style.display = 'none';
+            showLogin();
+        }
+        
+        // Test functions
+        function selectDuration(button, duration) {
+            document.querySelectorAll('.duration-btn').forEach(b => b.classList.remove('active'));
+            button.classList.add('active');
+            alert('Duration selected: ' + duration + ' min');
+        }
+        
+        function selectTextType(button, type) {
+            document.querySelectorAll('.text-type-btn').forEach(b => b.classList.remove('active'));
+            button.classList.add('active');
+            alert('Text type selected: ' + type);
+        }
+        
+        function checkCertificate() {
+            const wpm = parseInt(document.getElementById('finalWpm').textContent) || 65;
+            const accuracy = parseInt(document.getElementById('finalAccuracy').textContent) || 96;
+            
+            // Always show certificate for demo
+            showCertificate(wpm, accuracy);
+        }
+        
+        function showCertificate(wpm, accuracy) {
+            const userName = 'Imtiaz Hussain';
+            const currentDate = new Date().toLocaleDateString('en-US', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+            
+            // Create certificate modal if it doesn't exist
+            if (!document.getElementById('certificateModal')) {
+                const modal = document.createElement('div');
+                modal.id = 'certificateModal';
+                modal.className = 'modal';
+                modal.style.display = 'none';
+                modal.innerHTML = `
+                    <div class="modal-content certificate-content">
+                        <span class="close" onclick="closeCertificate()">&times;</span>
+                        <div class="certificate-header">
+                            <h2>🏆 Congratulations! Your Certificate is Ready</h2>
+                            <p>You can download or print this certificate for your records</p>
+                        </div>
+                        
+                        <div class="certificate" id="certificateDiv">
+                            <div class="certificate-border">
+                                <div class="certificate-title">IMTIAZ TYPING MASTER</div>
+                                <div class="certificate-subtitle">Certificate of Achievement</div>
+                                
+                                <div class="certificate-body">
+                                    <p>This is to certify that</p>
+                                    <div class="recipient-name" id="certName">${userName}</div>
+                                    <p>has successfully completed the</p>
+                                    <div class="achievement-type">ADVANCED TYPING CERTIFICATION</div>
+                                    
+                                    <div class="stats-row">
+                                        <div class="stat-item">
+                                            <div class="stat-value" id="certWpm">${wpm}</div>
+                                            <div class="stat-label">WPM<br>Typing Speed</div>
+                                        </div>
+                                        <div class="stat-item">
+                                            <div class="stat-value" id="certAccuracy">${accuracy}%</div>
+                                            <div class="stat-label">Accuracy</div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="award-date">Awarded on <span id="certDate">${currentDate}</span></div>
+                                </div>
+                                
+                                <div class="certificate-footer">
+                                    <div class="signature-section">
+                                        <div class="signature-line">Imtiaz Hussain</div>
+                                        <div class="signature-title">Founder & AI Developer</div>
+                                        <div class="contact-info">
+                                            <div>imtiazhussian250@gmail.com</div>
+                                            <div>+92 300 6557250</div>
+                                        </div>
+                                    </div>
+                                    <div class="seal-section">
+                                        <div class="official-seal">
+                                            <div class="seal-text">OFFICIAL<br>SEAL</div>
+                                        </div>
+                                        <div class="verification">Verified Certification</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="certificate-actions">
+                            <button onclick="downloadCertificate()" class="cert-btn download-btn">
+                                📥 Download Certificate
+                            </button>
+                            <button onclick="printCertificate()" class="cert-btn print-btn">
+                                🖨️ Print Certificate
+                            </button>
+                            <button onclick="closeCertificate()" class="cert-btn back-btn">
+                                ← Back to Results
+                            </button>
+                        </div>
+                    </div>
+                `;
+                document.body.appendChild(modal);
+            }
+            
+            document.getElementById('certificateModal').style.display = 'flex';
+        }
+        
+        function closeCertificate() {
+            const modal = document.getElementById('certificateModal');
+            if (modal) {
+                modal.style.display = 'none';
+            }
+        }
+        
+        function downloadCertificate() {
+            alert('To download: Right-click on the certificate above and select "Save image as" to save it to your computer.');
+        }
+        
+        function printCertificate() {
+            const printContent = document.getElementById('certificateDiv').innerHTML;
+            const printWindow = window.open('', '_blank');
+            printWindow.document.write(`
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <title>Typing Certificate</title>
+                    <style>
+                        body { font-family: Arial, sans-serif; margin: 0; padding: 20px; }
+                        .certificate { max-width: 800px; margin: 0 auto; background: white; }
+                        .certificate-border { border: 8px solid #667eea; padding: 40px; text-align: center; position: relative; }
+                        .certificate-border::before { content: ''; position: absolute; top: 15px; left: 15px; right: 15px; bottom: 15px; border: 2px solid #764ba2; }
+                        .certificate-title { font-size: 2.5rem; font-weight: 900; color: #667eea; margin-bottom: 10px; letter-spacing: 3px; }
+                        .certificate-subtitle { font-size: 1.5rem; color: #764ba2; margin-bottom: 30px; font-weight: 600; }
+                        .certificate-body p { font-size: 1.2rem; color: #333; margin: 15px 0; }
+                        .recipient-name { font-size: 3rem; font-weight: 900; color: #1a1a2e; margin: 25px 0; text-decoration: underline; }
+                        .achievement-type { font-size: 1.8rem; font-weight: 800; color: #667eea; margin: 25px 0; letter-spacing: 2px; }
+                        .stats-row { display: flex; justify-content: center; gap: 80px; margin: 40px 0; }
+                        .stat-item { text-align: center; }
+                        .stat-item .stat-value { font-size: 3.5rem; font-weight: 900; color: #667eea; }
+                        .stat-item .stat-label { font-size: 1rem; color: #666; font-weight: 600; }
+                        .award-date { font-size: 1.1rem; color: #666; margin: 30px 0; font-style: italic; }
+                        .certificate-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 50px; padding-top: 30px; border-top: 2px solid #eee; }
+                        .signature-line { font-size: 1.3rem; font-weight: 700; color: #1a1a2e; border-bottom: 2px solid #667eea; padding-bottom: 5px; }
+                        .signature-title { font-size: 1rem; color: #667eea; font-weight: 600; margin-bottom: 10px; }
+                        .contact-info { font-size: 0.9rem; color: #666; }
+                        .official-seal { width: 100px; height: 100px; border: 4px solid #667eea; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; background: #667eea; color: white; font-weight: 700; font-size: 0.8rem; }
+                        .verification { font-size: 0.9rem; color: #667eea; font-weight: 600; }
+                    </style>
+                </head>
+                <body>
+                    <div class="certificate">${printContent}</div>
+                </body>
+                </html>
+            `);
+            printWindow.document.close();
+            printWindow.focus();
+            printWindow.print();
+            printWindow.close();
+        }
+        
+        // Login form handler
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('loginForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const username = document.getElementById('loginUsername').value;
+                const password = document.getElementById('loginPassword').value;
+                
+                if (username && password) {
+                    localStorage.setItem('loggedInUser', username);
+                    localStorage.setItem('userPassword', password);
+                    document.getElementById('loginModal').style.display = 'none';
+                    document.getElementById('loginBtn').style.display = 'none';
+                    document.getElementById('userInfo').style.display = 'block';
+                    document.getElementById('userName').textContent = username;
+                    alert('Login successful! Welcome ' + username);
+                } else {
+                    alert('Please enter username and password!');
+                }
+            });
+            
+            // Register form handler
+            document.getElementById('registerForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const username = document.getElementById('registerUsername').value;
+                const email = document.getElementById('registerEmail').value;
+                const password = document.getElementById('registerPassword').value;
+                
+                if (username && email && password) {
+                    localStorage.setItem('loggedInUser', username);
+                    localStorage.setItem('userEmail', email);
+                    localStorage.setItem('userPassword', password);
+                    document.getElementById('registerModal').style.display = 'none';
+                    document.getElementById('loginBtn').style.display = 'none';
+                    document.getElementById('userInfo').style.display = 'block';
+                    document.getElementById('userName').textContent = username;
+                    alert('Registration successful! Welcome ' + username);
+                } else {
+                    alert('Please fill all fields!');
+                }
+            });
+        });
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>

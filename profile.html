@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - Imtiaz Typing Master</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="sidebar">
+        <div class="logo">
+            <div class="logo-icon">I</div>
+            <span class="logo-text">Imtiaz Typing Master</span>
+        </div>
+        
+        <nav class="nav-menu">
+            <div class="nav-row">
+                <a href="index.html" class="nav-item">Typing Test</a>
+                <a href="typing-practice.html" class="nav-item">Typing Practice</a>
+                <a href="typing-lessons.html" class="nav-item">Typing Lessons</a>
+            </div>
+            <div class="nav-row">
+                <a href="tricky-keys.html" class="nav-item">Tricky Keys</a>
+                <a href="typing-benchmark.html" class="nav-item">Typing Benchmark</a>
+                <a href="typing-certification.html" class="nav-item">Typing Certification</a>
+            </div>
+            <div class="nav-row">
+                <a href="bigram-blitz.html" class="nav-item">Bigram Blitz</a>
+                <a href="typing-games.html" class="nav-item">Typing Games</a>
+                <a href="typing-challenge.html" class="nav-item">Typing Challenge</a>
+            </div>
+            <div class="nav-row">
+                <a href="#" class="nav-item active">👤 Profile</a>
+                <a href="chatbot.html" class="nav-item">🤖 AI Chat</a>
+            </div>
+        </nav>
+        
+        <div class="user-section">
+            <button class="login-btn">Login</button>
+        </div>
+        
+        <div class="creator-info">
+            <p>Created by Imtiaz Hussain</p>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="typing-test-container">
+            <div class="hero-header">
+                <div class="hero-icon">👤</div>
+                <h1>User Profile</h1>
+                <p>Manage your account settings and preferences</p>
+            </div>
+            
+            <div class="profile-content" style="max-width: 600px; margin: 0 auto;">
+                <div class="profile-section" style="background: rgba(255,255,255,0.1); border-radius: 15px; padding: 30px; margin: 20px 0;">
+                    <h2>Profile Information</h2>
+                    
+                    <div class="profile-form">
+                        <div class="form-group" style="margin: 20px 0; text-align: center;">
+                            <label style="display: block; margin-bottom: 10px; font-weight: bold;">Profile Picture</label>
+                            <div class="profile-pic-container" style="margin: 15px 0;">
+                                <img id="profilePic" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Ccircle cx='60' cy='60' r='60' fill='%234CAF50'/%3E%3Ctext x='60' y='70' text-anchor='middle' fill='white' font-size='40' font-family='Arial'%3E👤%3C/text%3E%3C/svg%3E" alt="Profile Picture" style="width: 120px; height: 120px; border-radius: 50%; border: 3px solid #4CAF50; cursor: pointer;" onclick="document.getElementById('profilePicInput').click();">
+                                <input type="file" id="profilePicInput" accept="image/*" style="display: none;" onchange="loadProfilePic(event)">
+                            </div>
+                            <button type="button" onclick="document.getElementById('profilePicInput').click()" class="control-btn" style="margin-top: 10px;">📷 Upload Picture</button>
+                        </div>
+                        
+                        <div class="form-group" style="margin: 20px 0;">
+                            <label style="display: block; margin-bottom: 5px; font-weight: bold;">Full Name</label>
+                            <input type="text" id="fullName" placeholder="Enter your full name" style="width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 8px; font-size: 1em;">
+                        </div>
+                        
+                        <div class="form-group" style="margin: 20px 0;">
+                            <label style="display: block; margin-bottom: 5px; font-weight: bold;">Email Address</label>
+                            <input type="email" id="email" placeholder="Enter your email" style="width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 8px; font-size: 1em;">
+                        </div>
+                        
+                        <div class="form-group" style="margin: 20px 0;">
+                            <label style="display: block; margin-bottom: 5px; font-weight: bold;">Phone Number</label>
+                            <input type="tel" id="phone" placeholder="Enter your phone number" style="width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 8px; font-size: 1em;">
+                        </div>
+                        
+                        <div class="form-group" style="margin: 20px 0;">
+                            <label style="display: block; margin-bottom: 5px; font-weight: bold;">Bio</label>
+                            <textarea id="bio" placeholder="Tell us about yourself..." style="width: 100%; height: 100px; padding: 12px; border: 2px solid #ddd; border-radius: 8px; font-size: 1em; resize: vertical;"></textarea>
+                        </div>
+                        
+                        <div class="form-actions" style="margin: 30px 0; text-align: center;">
+                            <button onclick="saveProfile()" class="practice-btn" style="margin: 0 10px;">💾 Save Profile</button>
+                            <button onclick="resetProfile()" class="control-btn" style="margin: 0 10px;">🔄 Reset</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="settings-section" style="background: rgba(255,255,255,0.1); border-radius: 15px; padding: 30px; margin: 20px 0;">
+                    <h2>Settings</h2>
+                    
+                    <div class="settings-form">
+                        <div class="setting-item" style="display: flex; justify-content: space-between; align-items: center; margin: 15px 0; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.2);">
+                            <span>Sound Effects</span>
+                            <input type="checkbox" id="soundEffects" checked style="transform: scale(1.5);">
+                        </div>
+                        
+                        <div class="setting-item" style="display: flex; justify-content: space-between; align-items: center; margin: 15px 0; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.2);">
+                            <span>Show Virtual Keyboard</span>
+                            <input type="checkbox" id="showKeyboard" checked style="transform: scale(1.5);">
+                        </div>
+                        
+                        <div class="setting-item" style="display: flex; justify-content: space-between; align-items: center; margin: 15px 0; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.2);">
+                            <span>Auto-save Progress</span>
+                            <input type="checkbox" id="autoSave" checked style="transform: scale(1.5);">
+                        </div>
+                        
+                        <div class="setting-item" style="display: flex; justify-content: space-between; align-items: center; margin: 15px 0; padding: 10px 0;">
+                            <span>Theme</span>
+                            <select id="theme" style="padding: 8px; border-radius: 5px; border: 1px solid #ddd;">
+                                <option value="default">Default</option>
+                                <option value="dark">Dark Mode</option>
+                                <option value="light">Light Mode</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function loadProfilePic(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('profilePic').src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+        
+        function saveProfile() {
+            localStorage.setItem('name', document.getElementById('fullName').value);
+            localStorage.setItem('email', document.getElementById('email').value);
+            localStorage.setItem('phone', document.getElementById('phone').value);
+            localStorage.setItem('bio', document.getElementById('bio').value);
+            localStorage.setItem('sound', document.getElementById('soundEffects').checked);
+            localStorage.setItem('keyboard', document.getElementById('showKeyboard').checked);
+            localStorage.setItem('autosave', document.getElementById('autoSave').checked);
+            localStorage.setItem('theme', document.getElementById('theme').value);
+            
+            alert('Profile saved! ✅');
+        }
+        
+        function resetProfile() {
+            document.getElementById('fullName').value = '';
+            document.getElementById('email').value = '';
+            document.getElementById('phone').value = '';
+            document.getElementById('bio').value = '';
+            localStorage.clear();
+            alert('Reset done! 🔄');
+        }
+        
+        window.onload = function() {
+            document.getElementById('fullName').value = localStorage.getItem('name') || '';
+            document.getElementById('email').value = localStorage.getItem('email') || '';
+            document.getElementById('phone').value = localStorage.getItem('phone') || '';
+            document.getElementById('bio').value = localStorage.getItem('bio') || '';
+            document.getElementById('soundEffects').checked = localStorage.getItem('sound') !== 'false';
+            document.getElementById('showKeyboard').checked = localStorage.getItem('keyboard') !== 'false';
+            document.getElementById('autoSave').checked = localStorage.getItem('autosave') !== 'false';
+            document.getElementById('theme').value = localStorage.getItem('theme') || 'default';
+        };
+    </script>
+</body>
+</html>

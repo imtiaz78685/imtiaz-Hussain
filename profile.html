@@ -53,7 +53,26 @@
             </div>
             
             <div class="profile-content" style="max-width: 600px; margin: 0 auto;">
-                <div class="profile-section" style="background: rgba(255,255,255,0.1); border-radius: 15px; padding: 30px; margin: 20px 0;">
+                <!-- Profile Display Section -->
+                <div id="profileDisplay" class="profile-section" style="background: rgba(255,255,255,0.1); border-radius: 15px; padding: 30px; margin: 20px 0; display: none;">
+                    <h2>Profile Information</h2>
+                    
+                    <div style="text-align: center; margin: 20px 0;">
+                        <img id="displayProfilePic" src="" alt="Profile Picture" style="width: 120px; height: 120px; border-radius: 50%; border: 3px solid #4CAF50; margin-bottom: 15px;">
+                        <h3 id="displayName" style="margin: 10px 0; color: #4CAF50;">User Name</h3>
+                    </div>
+                    
+                    <div id="displayBio" style="font-size: 1.1em; line-height: 1.6; text-align: center; margin: 20px 0; font-style: italic; background: rgba(255,255,255,0.05); padding: 15px; border-radius: 10px;"></div>
+                    
+                    <div id="profileParagraph" style="font-size: 1.1em; line-height: 1.8; text-align: justify; margin: 20px 0;"></div>
+                    
+                    <div style="text-align: center; margin-top: 30px;">
+                        <button onclick="editProfile()" class="practice-btn">✏️ Edit Profile</button>
+                    </div>
+                </div>
+                
+                <!-- Profile Form Section -->
+                <div id="profileForm" class="profile-section" style="background: rgba(255,255,255,0.1); border-radius: 15px; padding: 30px; margin: 20px 0;">
                     <h2>Profile Information</h2>
                     
                     <div class="profile-form">
@@ -86,9 +105,10 @@
                             <textarea id="bio" placeholder="Tell us about yourself..." style="width: 100%; height: 100px; padding: 12px; border: 2px solid #ddd; border-radius: 8px; font-size: 1em; resize: vertical;"></textarea>
                         </div>
                         
-                        <div class="form-actions" style="margin: 30px 0; text-align: center;">
-                            <button onclick="saveProfile()" class="practice-btn" style="margin: 0 10px;">💾 Save Profile</button>
-                            <button onclick="resetProfile()" class="control-btn" style="margin: 0 10px;">🔄 Reset</button>
+                        <div class="form-actions" style="margin: 30px 0; text-align: center; display: flex; justify-content: center; gap: 15px; flex-wrap: wrap;">
+                            <button id="saveBtn" onclick="saveProfile()" class="practice-btn">💾 Save Profile</button>
+                            <button id="editBtn" onclick="editProfile()" class="practice-btn" style="display: none;">✏️ Edit Profile</button>
+                            <button onclick="resetProfile()" class="control-btn">🔄 Reset</button>
                         </div>
                     </div>
                 </div>
@@ -133,22 +153,49 @@
                 const reader = new FileReader();
                 reader.onload = function(e) {
                     document.getElementById('profilePic').src = e.target.result;
+                    localStorage.setItem('profilePic', e.target.result);
                 };
                 reader.readAsDataURL(file);
             }
         }
         
         function saveProfile() {
-            localStorage.setItem('name', document.getElementById('fullName').value);
-            localStorage.setItem('email', document.getElementById('email').value);
-            localStorage.setItem('phone', document.getElementById('phone').value);
-            localStorage.setItem('bio', document.getElementById('bio').value);
+            const name = document.getElementById('fullName').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const bio = document.getElementById('bio').value;
+            
+            localStorage.setItem('name', name);
+            localStorage.setItem('email', email);
+            localStorage.setItem('phone', phone);
+            localStorage.setItem('bio', bio);
             localStorage.setItem('sound', document.getElementById('soundEffects').checked);
             localStorage.setItem('keyboard', document.getElementById('showKeyboard').checked);
             localStorage.setItem('autosave', document.getElementById('autoSave').checked);
             localStorage.setItem('theme', document.getElementById('theme').value);
             
+            // Update profile display elements
+            const profilePic = document.getElementById('profilePic').src;
+            document.getElementById('displayProfilePic').src = profilePic;
+            document.getElementById('displayName').textContent = name || 'User Name';
+            document.getElementById('displayBio').textContent = bio || 'No bio provided yet.';
+            
+            // Create profile paragraph
+            const profileText = `You can reach me at ${email || 'email not provided'} or call me at ${phone || 'phone not provided'}. I have customized my typing experience with sound effects ${document.getElementById('soundEffects').checked ? 'enabled' : 'disabled'}, virtual keyboard ${document.getElementById('showKeyboard').checked ? 'shown' : 'hidden'}, and auto-save ${document.getElementById('autoSave').checked ? 'turned on' : 'turned off'}. My preferred theme is ${document.getElementById('theme').value}.`;
+            
+            document.getElementById('profileParagraph').innerHTML = profileText;
+            
+            // Hide form, show profile display
+            document.getElementById('profileForm').style.display = 'none';
+            document.getElementById('profileDisplay').style.display = 'block';
+            
             alert('Profile saved! ✅');
+        }
+        
+        function editProfile() {
+            // Show form, hide profile display
+            document.getElementById('profileForm').style.display = 'block';
+            document.getElementById('profileDisplay').style.display = 'none';
         }
         
         function resetProfile() {
@@ -169,6 +216,11 @@
             document.getElementById('showKeyboard').checked = localStorage.getItem('keyboard') !== 'false';
             document.getElementById('autoSave').checked = localStorage.getItem('autosave') !== 'false';
             document.getElementById('theme').value = localStorage.getItem('theme') || 'default';
+            
+            const savedPic = localStorage.getItem('profilePic');
+            if (savedPic) {
+                document.getElementById('profilePic').src = savedPic;
+            }
         };
     </script>
 </body>

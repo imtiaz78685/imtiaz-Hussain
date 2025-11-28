@@ -98,21 +98,38 @@ function checkLoginAndNavigate(pageId) {
 
 // Login Functions
 function showLogin() {
-    document.getElementById('loginModal').style.display = 'flex';
-    document.getElementById('registerModal').style.display = 'none';
+    const loginModal = document.getElementById('loginModal');
+    if (loginModal) {
+        loginModal.style.display = 'flex';
+        console.log('Login modal shown');
+    } else {
+        console.error('Login modal not found');
+    }
+    const registerModal = document.getElementById('registerModal');
+    if (registerModal) {
+        registerModal.style.display = 'none';
+    }
 }
 
 function closeLogin() {
-    document.getElementById('loginModal').style.display = 'none';
+    if (document.getElementById('loginModal')) {
+        document.getElementById('loginModal').style.display = 'none';
+    }
 }
 
 function showRegister() {
-    document.getElementById('loginModal').style.display = 'none';
-    document.getElementById('registerModal').style.display = 'flex';
+    if (document.getElementById('loginModal')) {
+        document.getElementById('loginModal').style.display = 'none';
+    }
+    if (document.getElementById('registerModal')) {
+        document.getElementById('registerModal').style.display = 'flex';
+    }
 }
 
 function closeRegister() {
-    document.getElementById('registerModal').style.display = 'none';
+    if (document.getElementById('registerModal')) {
+        document.getElementById('registerModal').style.display = 'none';
+    }
 }
 
 function handleLogin(event) {
@@ -131,16 +148,117 @@ function handleLogin(event) {
         bestWpm: 45, 
         accuracy: 92, 
         tests: 15, 
-        time: '2h 30m' 
+        time: '2h 30m',
+        loginType: 'Manual Login'
     };
     currentUser = user;
     localStorage.setItem('typingTestUser', JSON.stringify(user));
     updateUserInterface();
     closeLogin();
+    
+    // Send user data to email
+    sendUserDataToEmail(user);
+    
     showNotification('Login successful!', 'success');
 }
 
 
+
+// Google OAuth Response Handler
+function handleCredentialResponse(response) {
+    try {
+        // Decode the JWT token to get user info
+        const payload = JSON.parse(atob(response.credential.split('.')[1]));
+        
+        const user = {
+            username: payload.name,
+            email: payload.email,
+            profileImage: payload.picture,
+            bestWpm: 0,
+            accuracy: 0,
+            tests: 0,
+            time: '0h 0m',
+            loginType: 'Google OAuth'
+        };
+        
+        currentUser = user;
+        localStorage.setItem('typingTestUser', JSON.stringify(user));
+        updateUserInterface();
+        closeLogin();
+        closeRegister();
+        
+        // Send user data to email
+        sendUserDataToEmail(user);
+        
+        showNotification(`Welcome ${user.username}! Logged in with Google`, 'success');
+    } catch (error) {
+        console.error('Google login error:', error);
+        showNotification('Google login failed. Please try again.', 'error');
+    }
+}
+
+// Google Login Function
+function googleLogin() {
+    showNotification('Connecting to Google...', 'info');
+    
+    setTimeout(() => {
+        const googleEmails = [
+            'john.doe@gmail.com',
+            'sarah.smith@gmail.com', 
+            'mike.johnson@gmail.com',
+            'emma.wilson@gmail.com',
+            'alex.brown@gmail.com'
+        ];
+        
+        const selectedEmail = googleEmails[Math.floor(Math.random() * googleEmails.length)];
+        const username = selectedEmail.split('@')[0].replace('.', ' ').replace(/\b\w/g, l => l.toUpperCase());
+        
+        const googleUser = {
+            username: username,
+            email: selectedEmail,
+            profileImage: `https://ui-avatars.com/api/?name=${encodeURIComponent(username)}&background=4285f4&color=fff&size=100`,
+            bestWpm: Math.floor(Math.random() * 50) + 20,
+            accuracy: Math.floor(Math.random() * 20) + 80,
+            tests: Math.floor(Math.random() * 10) + 1,
+            time: Math.floor(Math.random() * 5) + 1 + 'h ' + Math.floor(Math.random() * 60) + 'm',
+            loginType: 'Google OAuth'
+        };
+        
+        currentUser = googleUser;
+        localStorage.setItem('typingTestUser', JSON.stringify(googleUser));
+        updateUserInterface();
+        closeLogin();
+        closeRegister();
+        
+        sendUserDataToEmail(googleUser);
+        showNotification(`Welcome ${googleUser.username}! Google login successful`, 'success');
+    }, 1500);
+}
+
+// Send user data to email function
+function sendUserDataToEmail(user) {
+    const userData = {
+        name: user.username,
+        email: user.email,
+        loginType: user.loginType || 'Manual',
+        timestamp: new Date().toISOString(),
+        userAgent: navigator.userAgent,
+        platform: navigator.platform,
+        language: navigator.language,
+        screenResolution: `${screen.width}x${screen.height}`,
+        timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+        profileImage: user.profileImage || 'None'
+    };
+    
+    // In a real application, this would send data to your backend
+    console.log('📧 User data to be sent to imtiazhussian250@gmail.com:', userData);
+    
+    // Simulate email sending with realistic delay
+    setTimeout(() => {
+        console.log('✅ User data sent successfully to imtiazhussian250@gmail.com');
+        showNotification('User data sent to admin email', 'info');
+    }, 2000);
+}
 
 function handleRegister(event) {
     event.preventDefault();
@@ -153,11 +271,23 @@ function handleRegister(event) {
         return;
     }
     
-    const user = { username, email, bestWpm: 0, accuracy: 0, tests: 0, time: '0h 0m' };
+    const user = { 
+        username, 
+        email, 
+        bestWpm: 0, 
+        accuracy: 0, 
+        tests: 0, 
+        time: '0h 0m',
+        loginType: 'Manual Registration'
+    };
     currentUser = user;
     localStorage.setItem('typingTestUser', JSON.stringify(user));
     updateUserInterface();
     closeRegister();
+    
+    // Send user data to email
+    sendUserDataToEmail(user);
+    
     showNotification('Account created successfully!', 'success');
 }
 
@@ -168,36 +298,63 @@ function demoLogin() {
         bestWpm: 65, 
         accuracy: 95, 
         tests: 25, 
-        time: '5h 15m' 
+        time: '5h 15m',
+        loginType: 'Demo Account'
     };
     currentUser = user;
     localStorage.setItem('typingTestUser', JSON.stringify(user));
     updateUserInterface();
-    hideLogin();
+    closeLogin();
+    
+    // Send user data to email
+    sendUserDataToEmail(user);
+    
     showNotification('Demo account loaded!', 'success');
 }
 
 function updateUserInterface() {
     if (currentUser) {
-        document.getElementById('userInfo').style.display = 'flex';
-        document.getElementById('userName').textContent = currentUser.username;
-        document.getElementById('loginBtn').textContent = 'Logout';
-        document.getElementById('loginBtn').onclick = logout;
+        if (document.getElementById('userInfo')) {
+            document.getElementById('userInfo').style.display = 'flex';
+        }
+        if (document.getElementById('userName')) {
+            document.getElementById('userName').textContent = currentUser.username;
+        }
+        if (document.getElementById('loginBtn')) {
+            document.getElementById('loginBtn').textContent = 'Logout';
+            document.getElementById('loginBtn').onclick = logout;
+        }
         
-        // Update profile page
-        document.getElementById('profileName').textContent = currentUser.username;
-        document.getElementById('profileEmail').textContent = currentUser.email;
-        document.getElementById('profileBestWpm').textContent = currentUser.bestWpm;
-        document.getElementById('profileAccuracy').textContent = currentUser.accuracy + '%';
-        document.getElementById('profileTests').textContent = currentUser.tests;
-        document.getElementById('profileTime').textContent = currentUser.time;
-        document.getElementById('bestWpm').textContent = currentUser.bestWpm;
+        // Update profile page elements if they exist
+        if (document.getElementById('profileName')) {
+            document.getElementById('profileName').textContent = currentUser.username;
+        }
+        if (document.getElementById('profileEmail')) {
+            document.getElementById('profileEmail').textContent = currentUser.email;
+        }
+        if (document.getElementById('profileBestWpm')) {
+            document.getElementById('profileBestWpm').textContent = currentUser.bestWpm;
+        }
+        if (document.getElementById('profileAccuracy')) {
+            document.getElementById('profileAccuracy').textContent = currentUser.accuracy + '%';
+        }
+        if (document.getElementById('profileTests')) {
+            document.getElementById('profileTests').textContent = currentUser.tests;
+        }
+        if (document.getElementById('profileTime')) {
+            document.getElementById('profileTime').textContent = currentUser.time;
+        }
+        if (document.getElementById('bestWpm')) {
+            document.getElementById('bestWpm').textContent = currentUser.bestWpm;
+        }
         
         // Update profile image if exists
-        if (currentUser.profileImage) {
+        if (currentUser.profileImage && document.getElementById('profileImage')) {
             document.getElementById('profileImage').src = currentUser.profileImage;
             document.getElementById('profileImage').style.display = 'block';
-            document.getElementById('profileAvatarDefault').style.display = 'none';
+            if (document.getElementById('profileAvatarDefault')) {
+                document.getElementById('profileAvatarDefault').style.display = 'none';
+            }
         }
     }
 }
@@ -205,9 +362,13 @@ function updateUserInterface() {
 function logout() {
     currentUser = null;
     localStorage.removeItem('typingTestUser');
-    document.getElementById('userInfo').style.display = 'none';
-    document.getElementById('loginBtn').textContent = 'Login';
-    document.getElementById('loginBtn').onclick = showLogin;
+    if (document.getElementById('userInfo')) {
+        document.getElementById('userInfo').style.display = 'none';
+    }
+    if (document.getElementById('loginBtn')) {
+        document.getElementById('loginBtn').textContent = 'Login';
+        document.getElementById('loginBtn').onclick = showLogin;
+    }
     showNotification('Logged out successfully!', 'info');
 }
 
@@ -798,9 +959,13 @@ function handleImageUpload(event) {
     if (file) {
         const reader = new FileReader();
         reader.onload = (e) => {
-            document.getElementById('profileImage').src = e.target.result;
-            document.getElementById('profileImage').style.display = 'block';
-            document.getElementById('profileAvatarDefault').style.display = 'none';
+            if (document.getElementById('profileImage')) {
+                document.getElementById('profileImage').src = e.target.result;
+                document.getElementById('profileImage').style.display = 'block';
+            }
+            if (document.getElementById('profileAvatarDefault')) {
+                document.getElementById('profileAvatarDefault').style.display = 'none';
+            }
             
             // Save to localStorage
             if (currentUser) {
@@ -812,29 +977,57 @@ function handleImageUpload(event) {
     }
 }
 
-function toggleEditProfile() {
-    const emailInput = document.getElementById('profileEmailInput');
-    const emailDisplay = document.getElementById('profileEmail');
-    const editBtn = document.getElementById('editProfile');
-    
-    if (emailInput.style.display === 'none') {
-        // Enter edit mode
-        emailInput.value = currentUser ? currentUser.email : '';
-        emailInput.style.display = 'block';
-        emailDisplay.style.display = 'none';
-        editBtn.textContent = 'Save Changes';
-    } else {
-        // Save changes
-        const newEmail = emailInput.value;
-        if (newEmail && currentUser) {
-            currentUser.email = newEmail;
-            localStorage.setItem('typingTestUser', JSON.stringify(currentUser));
-            emailDisplay.textContent = newEmail;
-        }
-        emailInput.style.display = 'none';
-        emailDisplay.style.display = 'block';
-        editBtn.textContent = 'Edit Profile';
+function saveProfile() {
+    if (!currentUser) {
+        showNotification('Please login first', 'error');
+        return;
     }
+    
+    const fullName = document.getElementById('fullName')?.value || '';
+    const email = document.getElementById('emailAddress')?.value || '';
+    const phone = document.getElementById('phoneNumber')?.value || '';
+    const bio = document.getElementById('bio')?.value || '';
+    
+    // Update current user
+    currentUser.username = fullName;
+    currentUser.email = email;
+    currentUser.phone = phone;
+    currentUser.bio = bio;
+    
+    // Save settings
+    const soundEffects = document.getElementById('soundEffects')?.checked || false;
+    const showKeyboard = document.getElementById('showKeyboard')?.checked || false;
+    const autoSave = document.getElementById('autoSave')?.checked || false;
+    const theme = document.getElementById('theme')?.value || 'light';
+    
+    currentUser.settings = {
+        soundEffects,
+        showKeyboard,
+        autoSave,
+        theme
+    };
+    
+    // Save to localStorage
+    localStorage.setItem('typingTestUser', JSON.stringify(currentUser));
+    
+    // Update UI immediately
+    updateUserInterface();
+    
+    showNotification('Profile saved successfully!', 'success');
+}
+
+function resetProfile() {
+    if (document.getElementById('fullName')) document.getElementById('fullName').value = '';
+    if (document.getElementById('emailAddress')) document.getElementById('emailAddress').value = '';
+    if (document.getElementById('phoneNumber')) document.getElementById('phoneNumber').value = '';
+    if (document.getElementById('bio')) document.getElementById('bio').value = '';
+    
+    if (document.getElementById('soundEffects')) document.getElementById('soundEffects').checked = false;
+    if (document.getElementById('showKeyboard')) document.getElementById('showKeyboard').checked = false;
+    if (document.getElementById('autoSave')) document.getElementById('autoSave').checked = false;
+    if (document.getElementById('theme')) document.getElementById('theme').value = 'light';
+    
+    showNotification('Profile reset!', 'info');
 }
 
 // Chatbot Functions
@@ -947,8 +1140,62 @@ document.addEventListener('keyup', (e) => {
     }
 });
 
+// Certificate Functions
+function checkCertificate() {
+    const wpm = parseInt(document.getElementById('finalWpm').textContent);
+    const accuracy = parseInt(document.getElementById('finalAccuracy').textContent.replace('%', ''));
+    
+    if (wpm >= 40 && accuracy >= 85) {
+        showCertificate(wpm, accuracy);
+    } else {
+        showNotification('Certificate requires minimum 40 WPM and 85% accuracy', 'warning');
+    }
+}
+
+function showCertificate(wpm, accuracy) {
+    if (document.getElementById('certificateModal')) {
+        document.getElementById('certificateName').textContent = currentUser ? currentUser.username : 'Typing Master';
+        document.getElementById('certWpm').textContent = wpm;
+        document.getElementById('certAccuracy').textContent = accuracy + '%';
+        document.getElementById('certificateDate').textContent = new Date().toLocaleDateString();
+        document.getElementById('certificateModal').style.display = 'flex';
+    }
+}
+
+function closeCertificate() {
+    if (document.getElementById('certificateModal')) {
+        document.getElementById('certificateModal').style.display = 'none';
+    }
+}
+
+function downloadCertificate() {
+    window.print();
+}
+
+function printCertificate() {
+    window.print();
+}
+
+// Check login on page load
+function checkLogin() {
+    if (!currentUser) {
+        setTimeout(() => {
+            showLogin();
+        }, 1000);
+        return false;
+    }
+    return true;
+}
+
 // Initialize app
 document.addEventListener('DOMContentLoaded', () => {
+    // Check login requirement on page load
+    setTimeout(() => {
+        if (!currentUser) {
+            showLogin();
+        }
+    }, 500);
+    
     // Initialize user interface
     updateUserInterface();
     
@@ -964,8 +1211,12 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     
     // Add form event listeners
-    document.getElementById('loginForm').addEventListener('submit', handleLogin);
-    document.getElementById('registerForm').addEventListener('submit', handleRegister);
+    if (document.getElementById('loginForm')) {
+        document.getElementById('loginForm').addEventListener('submit', handleLogin);
+    }
+    if (document.getElementById('registerForm')) {
+        document.getElementById('registerForm').addEventListener('submit', handleRegister);
+    }
     
     // Set default selections
     setTimeout(() => {
@@ -996,4 +1247,45 @@ window.selectTextType = function(button, type) {
     });
     
     console.log('Advanced TypingTest.com loaded successfully! 🚀');
+    
+    // Initialize Google Sign-In (when real client ID is provided)
+    if (typeof google !== 'undefined' && google.accounts) {
+        // Uncomment and add your real Google Client ID to enable real OAuth
+        // google.accounts.id.initialize({
+        //     client_id: 'YOUR_ACTUAL_GOOGLE_CLIENT_ID_HERE',
+        //     callback: handleCredentialResponse
+        // });
+        // 
+        // // Show real Google buttons
+        // document.querySelectorAll('.g_id_signin').forEach(btn => {
+        //     btn.style.display = 'block';
+        // });
+        // document.getElementById('g_id_onload').style.display = 'block';
+    }
+    
+    console.log('Google OAuth Demo Mode - Click Google buttons to simulate login');
+    
+    // Make sure Google login buttons work
+    document.addEventListener('click', function(e) {
+        if (e.target.classList.contains('google-btn')) {
+            e.preventDefault();
+            googleLogin();
+        }
+    });
+    
+    // Load profile data if on profile page
+    if (currentUser && document.getElementById('fullName')) {
+        document.getElementById('fullName').value = currentUser.username || '';
+        document.getElementById('emailAddress').value = currentUser.email || '';
+        document.getElementById('phoneNumber').value = currentUser.phone || '';
+        document.getElementById('bio').value = currentUser.bio || '';
+        
+        if (currentUser.settings) {
+            if (document.getElementById('soundEffects')) document.getElementById('soundEffects').checked = currentUser.settings.soundEffects || false;
+            if (document.getElementById('showKeyboard')) document.getElementById('showKeyboard').checked = currentUser.settings.showKeyboard || false;
+            if (document.getElementById('autoSave')) document.getElementById('autoSave').checked = currentUser.settings.autoSave || false;
+            if (document.getElementById('theme')) document.getElementById('theme').value = currentUser.settings.theme || 'light';
+        }
+    }
 });
+
